@@ -47,6 +47,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 .quick tr.bad td{color:var(--bad)}
 .quick tr.warn td{color:var(--warn)}
 .dists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.level-t{margin:10px 0 0;font-size:.85rem;font-weight:600;color:var(--muted)}
+.level{position:relative;display:flex;gap:3px;align-items:flex-end;height:130px;margin-top:4px;border-bottom:1px solid var(--rule)}
+.level .d{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.level .d.off{flex:.45;background:repeating-linear-gradient(135deg,var(--field) 0 4px,transparent 4px 8px)}
+.level .d b{font:11px var(--f-num);text-align:center;white-space:nowrap;overflow:hidden}
+.level .d b.over{color:var(--warn)}.level .d b.max{color:var(--bad)}
+.level .d i{display:block;min-height:0}
+.level .cap{position:absolute;left:0;right:0;border-top:2px dashed var(--warn);pointer-events:none}
+.level .cap.ot{border-top:1px dotted var(--bad)}
+.level-x{display:flex;gap:3px;font:11px var(--f-num);color:var(--muted);text-align:center}
+.level-x span{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.level-x span.off{flex:.45}
+.level-x em{display:block;font-style:normal;color:var(--bad);font-weight:600}
 .dist{position:relative;display:grid;gap:2px;align-content:start}
 .dist h3{margin:0;font-size:.85rem;font-weight:600;color:var(--muted)}
 .dist-wait[hidden],.dist [hidden]{display:none}
@@ -172,6 +185,12 @@ button:hover{border-color:var(--blue)}
     </div>
     <div class="bar" role="img" id="bar" data-i18n-aria="barAria"><i id="bLoad" style="background:var(--blue)"></i><i id="bNeed" style="background:var(--red)"></i></div>
     <div class="legend"><span><em style="background:var(--blue)"></em><span data-i18n="legLoad"></span></span><span><em style="background:var(--red)"></em><span data-i18n="legNew"></span></span><span><em style="background:var(--field);border:1px solid var(--rule)"></em><span>空き</span></span></div>
+    <div id="levelBox" hidden>
+      <h3 class="level-t" data-i18n="levelT"></h3>
+      <div class="level" id="level" role="img"></div>
+      <div class="level-x" id="levelX"></div>
+      <p class="note" id="levelNote"></p>
+    </div>
     <p class="say" id="say"></p>
     <ul class="alerts" id="alerts"></ul>
   </section>
@@ -377,6 +396,8 @@ const I18N = {
     whyWarn:(b,h)=>`照中位數接得下，但偏壞情況（${b}h）會差 ${h}h`,
     sdNote:(v,f)=>`。標準差（對數）${v}：大約 2/3 的卡落在中位數的 ÷${f}～×${f}`,
     demo:{peak:"高峰＝最常見的工時", mid:"通常＝一半比它快、一半比它慢", band:"藍色帶＝±1 標準差：約 2/3 落在這段", free:"橘色虛線＝截止前可用工時", over:"右邊紅色＝做不完的情況", tail:"長尾＝偶爾會慢很多", ex:"示範：通常 14h、可用 22h"}, howT:"怎麼看這張圖？", how1:"左邊是現在手上的卡加起來要幾小時，右邊是接了這張之後。兩張橫軸相同，曲線往右移多少，就是新卡加了多少工作。", how2:"曲線越高的地方，越常落在那附近。高峰是最常見的工時，但不是「通常」：工時快也快不了多少、慢可以慢很多，曲線右邊拖著長尾，所以對半切的「通常」（中位數）會在高峰右邊一點。工時越穩定（標準差越小），尾巴越短，高峰和通常就幾乎重疊。", how3:"藍色帶＝±1 個標準差，大約 2/3 的情況落在這段裡。帶下方兩端的數字就是範圍，例如 12.7h～33.2h。帶越寬＝越難預測。", how4:"橘色虛線＝截止前可用的工時。看藍色帶在橘線的哪一邊：整條帶在橘線左邊＝大多數情況做得完；橘線切在帶中間＝有相當機率做不完；帶整條在橘線右邊＝多半做不完。", how5:"圖下的「超過可用 Xh 的機率」是一句話的結論：比較左右兩張，看接了之後機率升了多少。",
+    levelT:"每日水位（每天至少要做幾小時）",
+    levelNote:(d,ot,peak,day)=>`每根＝把手上的工作盡量攤平後，那天至少要做的時數。藍＝手上的卡，紅＝新卡多出來的。橘色虛線＝每日工時 ${d}h` + (ot ? `，紅色點線＝加上加班上限 ${ot}h` : ``) + `；超過橘線的日子要加班。` + (peak ? `最滿的是 ${day}（${peak}h）。` : ``),
     distNowT:"現在（手上的卡）", distNewT:"接了這張之後", distWait:"填了新卡的枚數，這裡會並排畫出接了之後的分布。",
     distAria:"合計工時的分布", distFree:"可用", distMid:"通常", distTip:(h,p)=>`${h}h：${p} 的機率在這之內`,
     distBand:"±1 標準差", distSub:(m,a,b,f,p)=>`合計通常 ${m}h` + (f === null ? "" : `，超過可用 ${f}h 的機率約 ${p}`),
@@ -438,6 +459,8 @@ const I18N = {
     whyWarn:(b,h)=>`中央値なら入りますが、悪いケース（${b}h）だと ${h}h 足りません`,
     sdNote:(v,f)=>`。標準偏差（対数）${v}：約 3 分の 2 のカードが中央値の ÷${f}～×${f} に入ります`,
     demo:{peak:"山の頂上＝一番よくある工数", mid:"通常＝半分はこれより速く、半分は遅い", band:"青い帯＝±1 標準偏差：約 3 分の 2 がこの中", free:"オレンジの点線＝締切までの稼働可能時間", over:"右の赤＝間に合わないケース", tail:"長い裾＝たまにかなり遅くなる", ex:"例：通常 14h、稼働可能 22h"}, howT:"このグラフの見方", how1:"左は今の手持ちカードの合計工数、右はこのカードを受けた後。横軸は同じなので、曲線が右にずれた分が新しいカードで増える仕事量です。", how2:"曲線が高いところほど、その辺りに落ちやすい。山の頂上は一番よくある工数ですが「通常」ではありません。工数は速くなるのには限りがあり、遅くなると何倍にもなるので右に長い裾があり、半々で分ける「通常」（中央値）は頂上より少し右になります。工数が安定している人（標準偏差が小さい）ほど裾は短く、頂上と通常はほぼ重なります。", how3:"青い帯＝±1 標準偏差で、約 3 分の 2 がこの中に入ります。帯の下の両端の数字が範囲（例 12.7h～33.2h）。帯が広いほど読みにくいカードです。", how4:"オレンジの点線＝締切までの稼働可能時間。青い帯がオレンジの線のどちら側にあるかを見ます：帯が全部線の左＝ほとんど間に合う、線が帯の途中＝間に合わない可能性がかなりある、帯が全部線の右＝たぶん間に合わない。", how5:"グラフの下の「稼働可能 Xh を超える確率」が一言でいう結論です。左右を比べて、受けた後にどれだけ上がるかを見ます。",
+    levelT:"日ごとの水位（1日に最低何時間必要か）",
+    levelNote:(d,ot,peak,day)=>`棒＝手持ちの作業をできるだけ均したとき、その日に最低限必要な時間。青＝手持ちのカード、赤＝新案件で増える分。オレンジの点線＝1日の作業時間 ${d}h` + (ot ? `、赤い点線＝残業の上限 ${ot}h を足した線` : ``) + `。オレンジの線を超える日は残業になります。` + (peak ? `いちばん高いのは ${day}（${peak}h）。` : ``),
     distNowT:"今（手持ちのカード）", distNewT:"このカードを受けた後", distWait:"新案件の枚数を入れると、受けた後の分布をここに並べて描きます。",
     distAria:"合計工数の分布", distFree:"稼働可能", distMid:"通常", distTip:(h,p)=>`${h}h：${p} の確率でこれ以内`,
     distBand:"±1 標準偏差", distSub:(m,a,b,f,p)=>`合計 通常 ${m}h` + (f === null ? "" : `、稼働可能 ${f}h を超える確率 約 ${p}`),
@@ -499,6 +522,8 @@ const I18N = {
     whyWarn:(b,h)=>`Fits at the median, but the bad case (${b}h) is ${h}h short`,
     sdNote:(v,f)=>`. Standard deviation (log) ${v}: about 2 in 3 cards land within ÷${f} to ×${f} of the median`,
     demo:{peak:"Peak = the most common hours", mid:"Typical = half faster, half slower", band:"Blue band = ±1 SD: about 2 in 3 land here", free:"Orange dashed = hours available before the deadline", over:"Red part = cases that miss", tail:"Long tail = sometimes much slower", ex:"Example: typical 14h, available 22h"}, howT:"How to read this chart", how1:"Left: total hours for the cards you have now. Right: after taking this job. Both share the same axis, so how far the curve moves right is the work the new job adds.", how2:"The higher the curve, the more often hours land there. The peak is the most common value, not the typical one: work can only be a little faster but can be several times slower, so the curve has a long right tail and the typical (median) value sits a bit right of the peak. The steadier your hours (smaller standard deviation), the shorter the tail and the closer the peak and typical value get.", how3:"Blue band = ±1 standard deviation; about 2 in 3 outcomes fall inside. The numbers under its ends are the range (e.g. 12.7h–33.2h). A wider band means a harder card to predict.", how4:"Orange dashed line = hours available before the deadline. Look at which side of it the blue band sits: all left = you finish in most cases; the line cuts through the band = a real chance of missing; all right = you probably miss.", how5:"The chance of going past the available hours, under each chart, is the one-line answer: compare left and right to see how much taking the job raises it.",
+    levelT:"Daily load (hours needed each day at least)",
+    levelNote:(d,ot,peak,day)=>`Each bar is the least you must work that day once the work on hand is spread as evenly as the deadlines allow. Blue: cards on hand; red: added by the new job. Orange dashed line: daily hours (${d}h)` + (ot ? `; red dotted line: plus the overtime limit (${ot}h)` : ``) + `. Days above the orange line need overtime. ` + (peak ? `The fullest day is ${day} (${peak}h).` : ``),
     distNowT:"Now (cards on hand)", distNewT:"After taking this job", distWait:"Enter the new job's sheets to draw the after-taking curve here, side by side.",
     distAria:"Spread of total hours", distFree:"available", distMid:"typical", distTip:(h,p)=>`${h}h: ${p} chance it stays within`,
     distBand:"±1 SD", distSub:(m,a,b,f,p)=>`Total typically ${m}h` + (f === null ? "" : `; chance of going past the ${f}h available about ${p}`),
@@ -1104,6 +1129,52 @@ function renderCards(now, s, need, dl, sim){
   $("cardsNote").textContent = t("pickNote") + (nSkip ? t("skipNote")(nSkip, fmt(skippedHours())) : "") + t("cardsNote")(list.filter(c => !c.dl && !isSkipped(c)).length, list.filter(c => c.rem === null && !isSkipped(c)).length) + (lang === "en" ? " " : "") + t("simNote");
   return {late, already, pAny: hasNew ? mc.anyW : null, pAnyBase: mc.anyWo};
 }
+// Daily load: the least hours each day needs so that every deadline is met, with the work spread as evenly as the deadlines allow
+// (the minimum-peak schedule: the tightest deadline sets the level up to it, then the same again for what is left).
+function levelPlan(rows, now, s){
+  const A = d => d > now ? availableHours(now, d, s).total : 0;
+  const pts = rows.filter(r => r.rem > 0).map(r => ({due: r.due, rem: r.rem})).sort((a, b) => a.due - b.due);
+  // overdue work, or work due before any working time is left, moves to the first moment with time available
+  const first = (() => { const d = new Date(now); for(let i = 0; i < 60 * 24; i++){ d.setMinutes(d.getMinutes() + 30); if(A(d) >= 0.5) return d; } return d; })();
+  pts.forEach(p => { if(A(p.due) < 0.5) p.due = first; });
+  pts.sort((a, b) => a.due - b.due);
+  const segs = []; let t0 = now, i0 = 0;
+  while(i0 < pts.length){
+    let best = -1, bi = i0, w = 0;
+    for(let i = i0; i < pts.length; i++){ w += pts[i].rem; const a = A(pts[i].due) - A(t0); const lv = a > 0 ? w / a : Infinity; if(lv >= best){ best = lv; bi = i; } }
+    segs.push({from: t0, to: pts[bi].due, lv: best}); t0 = pts[bi].due; i0 = bi + 1;
+  }
+  const A0 = d => A(d);
+  return day => { const a = startOfDay(day), b = new Date(a); b.setDate(b.getDate() + 1);
+    return segs.reduce((h, g) => { const lo = g.from > a ? g.from : a, hi = g.to < b ? g.to : b; return hi > lo ? h + g.lv * (A0(hi) - A0(lo)) : h; }, 0); };
+}
+function renderLevel(now, s, need, dl, load){
+  const dueOf = v => { const d = new Date(v); if(!d.getHours() && !d.getMinutes()) d.setHours(Math.floor(s.end), (s.end % 1) * 60); return d; };
+  const list = notion ? notion.cards.filter(c => !isSkipped(c)) : [];
+  const rows = list.filter(c => c.dl && c.rem > 0).map(c => ({rem: c.rem, due: dueOf(c.dl)}));
+  const hasNew = dl && dl > now && need > 0;
+  const dues = [...rows.map(r => r.due), ...(hasNew ? [dl] : [])];
+  $("levelBox").hidden = !dues.length;
+  if(!dues.length) return;
+  // show at least a week, at most three
+  const last = new Date(Math.min(Math.max(Math.max(...dues), +startOfDay(now) + 6 * 864e5), +startOfDay(now) + 20 * 864e5));
+  const end = new Date(startOfDay(last)); end.setHours(Math.floor(s.end), (s.end % 1) * 60);
+  // hours with no deadline of their own (typed workload, cards without a date) are due by the end of the chart
+  const rest = load - rows.reduce((t, r) => t + r.rem, 0);
+  if(rest > 0.01) rows.push({rem: rest, due: end});
+  const base = levelPlan(rows, now, s), withNew = hasNew ? levelPlan([...rows, {rem: need, due: dl}], now, s) : base;
+  const days = daysUntil(now, last), dueDays = new Set(dues.map(ymd));
+  const vals = days.map(d => { const b = isOff(d) ? 0 : base(d), w = isOff(d) ? 0 : withNew(d); return {d, off: isOff(d), b, n: Math.max(0, w - b)}; });
+  const top = Math.max(s.daily + (s.ot || 0), ...vals.map(v => v.b + v.n)) * 1.15 || 1, H = v => (v / top * 100).toFixed(1) + "%";
+  $("level").innerHTML = vals.map(v => { const tot = v.b + v.n;
+    return v.off ? `<div class="d off"></div>` : `<div class="d"><b class="${tot > s.daily + (s.ot || 0) + 0.05 ? "max" : tot > s.daily + 0.05 ? "over" : ""}">${tot >= 0.05 ? fmt(tot) : ""}</b><i style="height:${H(v.n)};background:var(--red)"></i><i style="height:${H(v.b)};background:var(--blue)"></i></div>`; }).join("")
+    + `<span class="cap" style="bottom:${H(s.daily)}"></span>` + (s.ot > 0 ? `<span class="cap ot" style="bottom:${H(s.daily + s.ot)}"></span>` : "");
+  const wd = t("weekdays");
+  $("levelX").innerHTML = vals.map(v => `<span class="${v.off ? "off" : ""}">${v.off ? "" : `${v.d.getMonth()+1}/${v.d.getDate()}<br>${wd[v.d.getDay()]}`}${dueDays.has(ymd(v.d)) ? `<em>${t("tagDl")}</em>` : ""}</span>`).join("");
+  const pk = vals.reduce((a, v) => v.b + v.n > a.b + a.n + 0.05 ? v : a, vals[0]);
+  $("levelNote").textContent = t("levelNote")(fmt(s.daily), s.ot > 0 ? fmt(s.ot) : "", pk.b + pk.n >= 0.05 ? fmt(pk.b + pk.n) : "", `${pk.d.getMonth()+1}/${pk.d.getDate()}`);
+  $("level").setAttribute("aria-label", t("levelT"));
+}
 const esc = v => String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 
 // The new job's hours as a log-normal curve around the median: hours = (line × e^(sd·z) + fixed) × buffer.
@@ -1266,6 +1337,7 @@ function render(){
   const hasQty = q.douga || q.shiage || q.gentore || q.gen;
   const cards = renderCards(now, s, hasQty ? need : 0, dl, {line: vary, fixed: s.overhead, bf, sd: sdv});
   const unknown = notion ? notion.cards.filter(c => c.rem === null && !isSkipped(c)).length : 0;
+  renderLevel(now, s, hasQty ? need : 0, dl, load);
 
   let state, stamp, why;
   if(!dl){ state="var(--muted)"; stamp="—"; why=t("whyNoDl"); }
