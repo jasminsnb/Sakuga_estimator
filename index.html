@@ -67,6 +67,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 .level-x{display:flex;gap:3px;font:11px var(--f-num);color:var(--muted);text-align:center}
 .level-x span{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
 .level-x span.off{flex:.45}
+.kz{display:inline-block;width:16px;height:16px;line-height:16px;border-radius:50%;font:600 10px/16px var(--f-num);font-style:normal;color:#fff;text-align:center;vertical-align:middle;margin:1px}
+.legend .kz{width:12px;height:12px;margin-right:4px}
+.kz.kD{background:#2f6fd0}.kz.kS{background:#8a4fc4}.kz.kA{background:#14897f}.kz.kR{background:#d0702a}
+.level-x .kzs{display:block;line-height:0;margin-top:2px}
 .level-x em{display:block;font-style:normal;color:var(--bad);font-weight:600}
 .dists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
 .dist{position:relative;display:grid;gap:2px;align-content:start}
@@ -209,6 +213,7 @@ body.simple .detail-only{display:none!important}
       <div class="level" id="level" role="img"></div>
       <div class="level-x" id="levelX"></div>
       <div class="legend" id="levelLeg"><span><em style="background:var(--okl)"></em><span data-i18n="lvOk"></span></span><span><em style="background:var(--ok)"></em><span data-i18n="lvFull"></span></span><span><em style="background:var(--bad)"></em><span data-i18n="lvOver"></span></span></div>
+      <div class="legend" id="kenLeg" hidden><span><i class="kz kD"></i><span data-i18n="kD"></span></span><span><i class="kz kS"></i><span data-i18n="kS"></span></span><span><i class="kz kA"></i><span data-i18n="kA"></span></span><span><i class="kz kR"></i><span data-i18n="kR"></span></span></div>
       <p class="note" id="levelSay"></p>
       <details id="levelMore"><summary data-i18n="lvMore"></summary><p class="note" id="levelNote"></p></details>
     </div>
@@ -351,6 +356,14 @@ body.simple .detail-only{display:none!important}
           <label for="riskGaichu"><span data-i18n="lRiskGaichu"></span><select id="riskGaichu"><option value="1" data-i18n="optYes"></option><option value="0" data-i18n="optNo"></option></select></label>
         </div>
         <p class="note" data-i18n="riskNote"></p>
+        <div class="grid">
+          <label for="kenD"><span data-i18n="kD"></span><select id="kenD"><option value="-1" data-i18n="kOptNo"></option><option value="0" data-i18n="kOpt0"></option><option value="99" data-i18n="kOptEve"></option><option value="6" data-i18n="kOpt6"></option><option value="12" data-i18n="kOpt12"></option><option value="24" data-i18n="kOpt24"></option></select></label>
+          <label for="kenS"><span data-i18n="kS"></span><select id="kenS"><option value="-1" data-i18n="kOptNo"></option><option value="0" data-i18n="kOpt0"></option><option value="99" data-i18n="kOptEve"></option><option value="6" data-i18n="kOpt6"></option><option value="12" data-i18n="kOpt12"></option><option value="24" data-i18n="kOpt24"></option></select></label>
+          <label for="kenA"><span data-i18n="kA"></span><select id="kenA"><option value="-1" data-i18n="kOptNo"></option><option value="0" data-i18n="kOpt0"></option><option value="99" data-i18n="kOptEve"></option><option value="6" data-i18n="kOpt6"></option><option value="12" data-i18n="kOpt12"></option><option value="24" data-i18n="kOpt24"></option></select></label>
+          <label for="kenR"><span data-i18n="kR"></span><select id="kenR"><option value="-1" data-i18n="kOptNo"></option><option value="0" data-i18n="kOpt0"></option><option value="99" data-i18n="kOptEve"></option><option value="6" data-i18n="kOpt6"></option><option value="12" data-i18n="kOpt12"></option><option value="24" data-i18n="kOpt24"></option></select></label>
+          <label for="kenEve"><span data-i18n="lKenEve"></span> <span class="unit" data-i18n="uHour"></span><input id="kenEve" type="number" min="0" max="24" step="0.5"></label>
+        </div>
+        <p class="note" data-i18n="kenNote"></p>
         <div class="row"><button type="button" id="reset" data-i18n="reset"></button><span class="note" id="savedNote"></span></div>
       </div>
     </details>
@@ -421,6 +434,8 @@ const I18N = {
     sdNote:(v,f)=>`。標準差（對數）${v}：大約 2/3 的卡落在中位數的 ÷${f}～×${f}`,
     demo:{peak:"高峰＝最常見的工時", mid:"通常＝一半比它快、一半比它慢", band:"藍色帶＝±1 標準差：約 2/3 落在這段", free:"橘色虛線＝截止前可用工時", over:"右邊紅色＝做不完的情況", tail:"長尾＝偶爾會慢很多", ex:"示範：通常 14h、可用 22h"}, howT:"怎麼看這張圖？", how1:"左邊是現在手上的卡加起來要幾小時，右邊是接了這張之後。兩張橫軸相同，曲線往右移多少，就是新卡加了多少工作。", how2:"曲線越高的地方，越常落在那附近。高峰是最常見的工時，但不是「通常」：工時快也快不了多少、慢可以慢很多，曲線右邊拖著長尾，所以對半切的「通常」（中位數）會在高峰右邊一點。工時越穩定（標準差越小），尾巴越短，高峰和通常就幾乎重疊。", how3:"藍色帶＝±1 個標準差，大約 2/3 的情況落在這段裡。帶下方兩端的數字就是範圍，例如 12.7h～33.2h。帶越寬＝越難預測。", how4:"橘色虛線＝截止前可用的工時。看藍色帶在橘線的哪一邊：整條帶在橘線左邊＝大多數情況做得完；橘線切在帶中間＝有相當機率做不完；帶整條在橘線右邊＝多半做不完。", how5:"圖下的「超過可用 Xh 的機率」是一句話的結論：比較左右兩張，看接了之後機率升了多少。",
     levelT:"哪天忙（照截止先後做）",
+ kD:"動検", kS:"仕検", kA:"合わせ検査", kR:"ラフ検査", kOptNo:"不需要", kOpt0:"截止當下", kOptEve:"前一個工作日晚上", kOpt6:"截止前 6 小時", kOpt12:"截止前 12 小時", kOpt24:"截止前 24 小時", lKenEve:"「晚上」是幾點",
+    kenNote:"檢查什麼時候要交，照你自己的習慣設。動仕卡標 動検、仕検；LO／二原卡標 ラフ検査、合わせ検査。設成「不需要」就不標。水位圖下方會用顏色圓點標出那天要交哪種檢查。",
     lvOk:"做得完", lvFull:"剛好排滿", lvOver:"要加班／用到休假", lvMore:"看細節（手上的卡／新卡、偏壞情況）",
     lvSay:(n,days)=>n ? `紅色有 ${n} 天：${days}。` : `沒有紅色的日子，照平常做就做得完。`,
     levelNote:(d,ot,peak,day,pb)=>`照截止從近到遠做，每天先排滿每日工時，做不完的才放到截止前的週末（斜線底的那幾天），還放不下的算在截止前一個工作日加班。柱子用「通常」工時（中位數），灰色虛線框＝偏壞（${pb} 成的卡不會超過）時會高到哪裡。藍＝手上的卡，紅＝新卡多出來的。橘色虛線＝每日工時 ${d}h` + (ot ? `，紅色點線＝加上加班上限 ${ot}h` : ``) + `；超過橘線的日子要加班。` + (peak ? `最滿的是 ${day}（${peak}h）。` : ``),
@@ -488,6 +503,8 @@ const I18N = {
     sdNote:(v,f)=>`。標準偏差（対数）${v}：約 3 分の 2 のカードが中央値の ÷${f}～×${f} に入ります`,
     demo:{peak:"山の頂上＝一番よくある工数", mid:"通常＝半分はこれより速く、半分は遅い", band:"青い帯＝±1 標準偏差：約 3 分の 2 がこの中", free:"オレンジの点線＝締切までの稼働可能時間", over:"右の赤＝間に合わないケース", tail:"長い裾＝たまにかなり遅くなる", ex:"例：通常 14h、稼働可能 22h"}, howT:"このグラフの見方", how1:"左は今の手持ちカードの合計工数、右はこのカードを受けた後。横軸は同じなので、曲線が右にずれた分が新しいカードで増える仕事量です。", how2:"曲線が高いところほど、その辺りに落ちやすい。山の頂上は一番よくある工数ですが「通常」ではありません。工数は速くなるのには限りがあり、遅くなると何倍にもなるので右に長い裾があり、半々で分ける「通常」（中央値）は頂上より少し右になります。工数が安定している人（標準偏差が小さい）ほど裾は短く、頂上と通常はほぼ重なります。", how3:"青い帯＝±1 標準偏差で、約 3 分の 2 がこの中に入ります。帯の下の両端の数字が範囲（例 12.7h～33.2h）。帯が広いほど読みにくいカードです。", how4:"オレンジの点線＝締切までの稼働可能時間。青い帯がオレンジの線のどちら側にあるかを見ます：帯が全部線の左＝ほとんど間に合う、線が帯の途中＝間に合わない可能性がかなりある、帯が全部線の右＝たぶん間に合わない。", how5:"グラフの下の「稼働可能 Xh を超える確率」が一言でいう結論です。左右を比べて、受けた後にどれだけ上がるかを見ます。",
     levelT:"忙しい日（締切順に進めた場合）",
+ kD:"動検", kS:"仕検", kA:"合わせ検査", kR:"ラフ検査", kOptNo:"なし", kOpt0:"締切と同時", kOptEve:"前の営業日の夜", kOpt6:"締切の6時間前", kOpt12:"締切の12時間前", kOpt24:"締切の24時間前", lKenEve:"「夜」は何時",
+    kenNote:"検査をいつ出すかは自分の習慣に合わせて設定します。動仕カードは動検・仕検、LO／二原カードはラフ検査・合わせ検査。「なし」にすると表示しません。水位グラフの下に、その日に出す検査を色の丸で表示します。",
     lvOk:"余裕あり", lvFull:"ちょうど埋まる", lvOver:"残業／休日作業", lvMore:"詳細を見る（手持ち／新案件、悪いケース）",
     lvSay:(n,days)=>n ? `赤い日が ${n} 日：${days}。` : `赤い日はありません。普段どおりで間に合います。`,
     levelNote:(d,ot,peak,day,pb)=>`締切の近い順に、毎日1日の作業時間まで埋めていきます。収まらない分は締切前の休日（斜線の日）へ、それでも収まらない分は締切前の最後の平日の残業として数えます。棒は「通常」（中央値）、灰色の点線の枠＝悪いケース（${pb}割のカードはこれ以内）でどこまで上がるか。青＝手持ちのカード、赤＝新案件で増える分。オレンジの点線＝1日の作業時間 ${d}h` + (ot ? `、赤い点線＝残業の上限 ${ot}h を足した線` : ``) + `。オレンジの線を超える日は残業になります。` + (peak ? `いちばん高いのは ${day}（${peak}h）。` : ``),
@@ -555,6 +572,8 @@ const I18N = {
     sdNote:(v,f)=>`. Standard deviation (log) ${v}: about 2 in 3 cards land within ÷${f} to ×${f} of the median`,
     demo:{peak:"Peak = the most common hours", mid:"Typical = half faster, half slower", band:"Blue band = ±1 SD: about 2 in 3 land here", free:"Orange dashed = hours available before the deadline", over:"Red part = cases that miss", tail:"Long tail = sometimes much slower", ex:"Example: typical 14h, available 22h"}, howT:"How to read this chart", how1:"Left: total hours for the cards you have now. Right: after taking this job. Both share the same axis, so how far the curve moves right is the work the new job adds.", how2:"The higher the curve, the more often hours land there. The peak is the most common value, not the typical one: work can only be a little faster but can be several times slower, so the curve has a long right tail and the typical (median) value sits a bit right of the peak. The steadier your hours (smaller standard deviation), the shorter the tail and the closer the peak and typical value get.", how3:"Blue band = ±1 standard deviation; about 2 in 3 outcomes fall inside. The numbers under its ends are the range (e.g. 12.7h–33.2h). A wider band means a harder card to predict.", how4:"Orange dashed line = hours available before the deadline. Look at which side of it the blue band sits: all left = you finish in most cases; the line cuts through the band = a real chance of missing; all right = you probably miss.", how5:"The chance of going past the available hours, under each chart, is the one-line answer: compare left and right to see how much taking the job raises it.",
     levelT:"Busy days (working in deadline order)",
+ kD:"動検", kS:"仕検", kA:"合わせ検査", kR:"ラフ検査", kOptNo:"Not needed", kOpt0:"At the deadline", kOptEve:"Evening of the working day before", kOpt6:"6 hours before", kOpt12:"12 hours before", kOpt24:"24 hours before", lKenEve:"\"Evening\" means (o'clock)",
+    kenNote:"Set when each check is handed in, to match how you work. 動仕 cards get 動検 and 仕検; LO / 二原 cards get ラフ検査 and 合わせ検査. \"Not needed\" hides it. Coloured dots under the daily chart show which check is due that day.",
     lvOk:"Fits", lvFull:"Full day", lvOver:"Overtime / day off used", lvMore:"Details (on hand vs new, bad case)",
     lvSay:(n,days)=>n ? `${n} red day${n>1?"s":""}: ${days}.` : `No red days. A normal pace is enough.`,
     levelNote:(d,ot,peak,day,pb)=>`Work goes in deadline order, filling each working day up to the daily hours. What does not fit moves to days off before the deadline (hatched), and anything left becomes overtime on the last working day before it. Bars use the typical (median) hours; the grey dashed outline is how high the bad case goes (${pb}0% of cards stay under it). Blue: cards on hand; red: added by the new job. Orange dashed line: daily hours (${d}h)` + (ot ? `; red dotted line: plus the overtime limit (${ot}h)` : ``) + `. Days above the orange line need overtime. ` + (peak ? `The fullest day is ${day} (${peak}h).` : ``),
@@ -612,7 +631,10 @@ function applyLang(){
 const DEFAULTS = {
   kDouga:0.57, kShiage:0.10, kGentore:0.44, kLoMai:1.0, kNigenMai:0.8, start:10.5, end:20, daily:8, ot:2, buffer:0, overhead:0, dlDays:3, dlHour:12,
   // high-risk card: difficulty from riskLevel (1 普通, 2 難しい, 3 ハード, 9 never) and at least riskMai sheets, or any 社外 card when riskGaichu is 1
-  riskLevel:2, riskMai:15, riskGaichu:1
+  riskLevel:2, riskMai:15, riskGaichu:1,
+  // when each check is due, per person: -1 not needed, 0 at the deadline, 99 the evening (kenEve o'clock) of the working day before, N = N hours before
+  // 動仕 cards get 動検 (kenD) and 仕検 (kenS); LO / 二原 cards get ラフ検査 (kenR) and 合わせ検査 (kenA)
+  kenD:99, kenS:0, kenA:99, kenR:-1, kenEve:20
 };
 // 精細度 × 動作 grid: each cell defaults to the coefficient of the higher level (same rule as the Notion 係數 formula)
 const LEVELS = ["easy","normal","hard","extreme"], LV = ["E","N","H","X"];
@@ -1201,11 +1223,28 @@ function levelPlan(rows, now, s){
   });
   return day => out.get(ymd(day)) || 0;
 }
+// When each check is due for a card due at `due`: [{k, at}] (k = D 動検, S 仕検, A 合わせ検査, R ラフ検査)
+function kensaTimes(due, kind, s){
+  const keys = kind === "doushi" ? ["D","S"] : ["R","A"];
+  return keys.map(k => {
+    const v = s["ken" + k];
+    if(v < 0) return null;
+    if(v === 0) return {k, at: due};
+    if(v === 99){
+      const d = startOfDay(due); do d.setDate(d.getDate() - 1); while(isOff(d));
+      d.setHours(Math.floor(s.kenEve), (s.kenEve % 1) * 60); return {k, at: d};
+    }
+    return {k, at: new Date(+due - v * 36e5)};
+  }).filter(Boolean);
+}
 function renderLevel(now, s, need, dl, load, bad){
   const dueOf = v => { const d = new Date(v); if(!d.getHours() && !d.getMinutes()) d.setHours(Math.floor(s.end), (s.end % 1) * 60); return d; };
   const list = notion ? notion.cards.filter(c => !isSkipped(c)) : [];
-  const rows = list.filter(c => c.dl && c.rem > 0).map(c => ({rem: c.rem, due: dueOf(c.dl)}));
+  const rows = list.filter(c => c.dl && c.rem > 0).map(c => ({rem: c.rem, due: dueOf(c.dl), name: c.name}));
   const hasNew = dl && dl > now && need > 0;
+  // checks: cards from Notion count as 動仕 (the link does not say the job type yet); the new job uses the chosen type
+  const kens = [...rows.flatMap(r => kensaTimes(r.due, "doushi", s).map(x => ({...x, name: r.name}))),
+    ...(hasNew ? kensaTimes(dl, $("jobType").value, s).map(x => ({...x, name: t("newCard")})) : [])].filter(x => x.at > now);
   const dues = [...rows.map(r => r.due), ...(hasNew ? [dl] : [])];
   $("levelBox").hidden = !dues.length;
   if(!dues.length) return;
@@ -1231,7 +1270,13 @@ function renderLevel(now, s, need, dl, load, bad){
     + `<span class="cap${more ? "" : " plain"}" style="bottom:${H(s.daily)}"></span>` + (more && s.ot > 0 ? `<span class="cap otl" style="bottom:${H(s.daily + s.ot)}"></span>` : "");
   $("levelLeg").hidden = more;
   const wd = t("weekdays");
-  $("levelX").innerHTML = vals.map(v => { const empty = v.off && v.b + v.n < 0.05; return `<span class="${empty ? "off" : ""}">${empty ? "" : `${v.d.getMonth()+1}/${v.d.getDate()}<br>${wd[v.d.getDay()]}`}${dueDays.has(ymd(v.d)) ? `<em>${t("tagDl")}</em>` : ""}</span>`; }).join("");
+  const hm = d => `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  const kzOf = day => { const k = ymd(day), on = kens.filter(x => ymd(x.at) === k).sort((a, b) => a.at - b.at);
+    return on.length ? `<span class="kzs">${on.map(x => `<i class="kz k${x.k}" title="${esc(x.name)} ${t("k" + x.k)} ${hm(x.at)}">${t("k" + x.k)[0]}</i>`).join("")}</span>` : ""; };
+  $("levelX").innerHTML = vals.map(v => { const empty = v.off && v.b + v.n < 0.05, kz = kzOf(v.d); return `<span class="${empty && !kz ? "off" : ""}">${empty && !kz ? "" : `${v.d.getMonth()+1}/${v.d.getDate()}<br>${wd[v.d.getDay()]}`}${dueDays.has(ymd(v.d)) ? `<em>${t("tagDl")}</em>` : ""}${kz}</span>`; }).join("");
+  const used = new Set(kens.filter(x => vals.some(v => ymd(v.d) === ymd(x.at))).map(x => x.k));
+  $("kenLeg").hidden = !used.size;
+  ["D","S","A","R"].forEach((k, i) => { $("kenLeg").children[i].hidden = !used.has(k); });
   const reds = vals.filter(v => col(v) === "var(--bad)");
   $("levelSay").textContent = t("lvSay")(reds.length, reds.map(v => `${v.d.getMonth()+1}/${v.d.getDate()}（${wd[v.d.getDay()]}）${fmt(v.b + v.n)}h`).join("、"));
   const pk = vals.reduce((a, v) => v.b + v.n > a.b + a.n + 0.05 ? v : a, vals[0]);
