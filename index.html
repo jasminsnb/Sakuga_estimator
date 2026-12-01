@@ -10,14 +10,14 @@
 /* Layout: one narrow column like a cut bag sheet; red-pencil accent for the verdict, blue-pencil for secondary marks */
 :root{
   --bg:#f6f7f4; --paper:#ffffff; --ink:#1f2a33; --muted:#5e6b75; --rule:#d9dfe3;
-  --red:#c63a2f; --blue:#2f5f9e; --ok:#2e7d4f; --warn:#b7791f; --bad:#c63a2f;
+  --red:#c63a2f; --blue:#2f5f9e; --ok:#2e7d4f;--okl:#a9d8b8; --warn:#b7791f; --bad:#c63a2f;
   --field:#f9faf8;
   --f-body:"Noto Sans TC","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#151a1f; --paper:#1d242b; --ink:#e6eaed; --muted:#9aa7b1; --rule:#33404a;
-  --red:#ef6b5f; --blue:#7ea6e0; --ok:#5fc08a; --warn:#e2a948; --bad:#ef6b5f; --field:#232c34; color-scheme:dark}}
+  --red:#ef6b5f; --blue:#7ea6e0; --ok:#5fc08a;--okl:#2f5e43; --warn:#e2a948; --bad:#ef6b5f; --field:#232c34; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#151a1f; --paper:#1d242b; --ink:#e6eaed; --muted:#9aa7b1; --rule:#33404a;
   --red:#ef6b5f; --blue:#7ea6e0; --ok:#5fc08a; --warn:#e2a948; --bad:#ef6b5f; --field:#232c34; color-scheme:dark}
@@ -62,6 +62,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 .level .d.wk{background:repeating-linear-gradient(135deg,var(--field) 0 4px,transparent 4px 8px)}
 .level .d.wk i{opacity:.75}
 .level .cap{position:absolute;left:0;right:0;border-top:2px dashed var(--warn);pointer-events:none}
+.level .cap.plain{border-top-color:var(--muted)}
 .level .cap.otl{border-top:1px dotted var(--bad)}
 .level-x{display:flex;gap:3px;font:11px var(--f-num);color:var(--muted);text-align:center}
 .level-x span{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
@@ -207,7 +208,7 @@ body.simple .detail-only{display:none!important}
       <h3 class="level-t" data-i18n="levelT"></h3>
       <div class="level" id="level" role="img"></div>
       <div class="level-x" id="levelX"></div>
-      <div class="legend" id="levelLeg"><span><em style="background:var(--ok)"></em><span data-i18n="lvOk"></span></span><span><em style="background:var(--warn)"></em><span data-i18n="lvFull"></span></span><span><em style="background:var(--bad)"></em><span data-i18n="lvOver"></span></span></div>
+      <div class="legend" id="levelLeg"><span><em style="background:var(--okl)"></em><span data-i18n="lvOk"></span></span><span><em style="background:var(--ok)"></em><span data-i18n="lvFull"></span></span><span><em style="background:var(--bad)"></em><span data-i18n="lvOver"></span></span></div>
       <p class="note" id="levelSay"></p>
       <details id="levelMore"><summary data-i18n="lvMore"></summary><p class="note" id="levelNote"></p></details>
     </div>
@@ -1221,13 +1222,13 @@ function renderLevel(now, s, need, dl, load, bad){
   const vals = days.map(d => { const b = base(d), w = withNew(d); return {d, off: isOff(d), b, n: Math.max(0, w - b), bad: badPlan(d)}; });
   const top = Math.max(s.daily + (s.ot || 0), ...vals.map(v => v.b + v.n)) * 1.35 || 1, H = v => (v / top * 100).toFixed(1) + "%";
   const more = $("levelMore").open, cap = s.daily + 0.05;
-  const col = v => { const tot = v.b + v.n; return (tot > cap || (v.off && tot >= 0.05)) ? "var(--bad)" : tot > s.daily * 0.85 ? "var(--warn)" : "var(--ok)"; };
+  const col = v => { const tot = v.b + v.n; return (tot > cap || (v.off && tot >= 0.05)) ? "var(--bad)" : tot > s.daily * 0.85 ? "var(--ok)" : "var(--okl)"; };
   $("level").innerHTML = vals.map(v => { const tot = v.b + v.n;
     if(v.off && tot < 0.05) return `<div class="d off"></div>`;
     const lab = `<b class="${tot > s.daily + (s.ot || 0) + 0.05 ? "max" : tot > cap ? "over" : ""}">${tot >= 0.05 ? fmt(tot) : ""}</b>`;
     if(!more) return `<div class="d${v.off ? " wk" : ""}">${lab}<i style="height:${H(tot)};background:${col(v)}"></i></div>`;
     return `<div class="d${v.off ? " wk" : ""}">${v.bad > tot + 0.05 ? `<s style="height:${v.bad >= top ? "100%" : H(v.bad)}" class="${v.bad >= top ? "cut" : ""}" title="${fmt(v.bad)}h"><u>${fmt(v.bad)}</u></s>` : ""}${lab}<i style="height:${H(v.n)};background:var(--red)"></i><i style="height:${H(v.b)};background:var(--blue)"></i></div>`; }).join("")
-    + `<span class="cap" style="bottom:${H(s.daily)}"></span>` + (more && s.ot > 0 ? `<span class="cap otl" style="bottom:${H(s.daily + s.ot)}"></span>` : "");
+    + `<span class="cap${more ? "" : " plain"}" style="bottom:${H(s.daily)}"></span>` + (more && s.ot > 0 ? `<span class="cap otl" style="bottom:${H(s.daily + s.ot)}"></span>` : "");
   $("levelLeg").hidden = more;
   const wd = t("weekdays");
   $("levelX").innerHTML = vals.map(v => { const empty = v.off && v.b + v.n < 0.05; return `<span class="${empty ? "off" : ""}">${empty ? "" : `${v.d.getMonth()+1}/${v.d.getDate()}<br>${wd[v.d.getDay()]}`}${dueDays.has(ymd(v.d)) ? `<em>${t("tagDl")}</em>` : ""}</span>`; }).join("");
