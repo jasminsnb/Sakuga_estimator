@@ -353,7 +353,6 @@ body.simple .detail-only{display:none!important}
         <div class="grid">
           <label for="riskLevel"><span data-i18n="lRiskLevel"></span><select id="riskLevel"><option value="1">普通</option><option value="2">難しい</option><option value="3">ハード</option><option value="9" data-i18n="optNever"></option></select></label>
           <label for="riskMai"><span data-i18n="lRiskMai"></span> <span class="unit" data-i18n="uSheet"></span><input id="riskMai" type="number" min="0" step="1"></label>
-          <label for="riskGaichu"><span data-i18n="lRiskGaichu"></span><select id="riskGaichu"><option value="1" data-i18n="optYes"></option><option value="0" data-i18n="optNo"></option></select></label>
         </div>
         <p class="note" data-i18n="riskNote"></p>
         <div class="grid">
@@ -416,9 +415,9 @@ const I18N = {
     alertLate:n=>`接了這張，這些卡會趕不上：${n}。`, alertAlreadyLate:n=>`不接也已經趕不上：${n}。先跟主任談延期。`,
     lStart:"開工", lEnd:"收工", uHour:"時", lDaily:"每日上限", lOt:"每天最多加班", otNote:(d,o,cap,mid,bad,pm,pb,p)=>`加班額度 <b>${cap}h</b>（${d} 個工作日 × 每天 ${o}h）。通常：${mid > 0 ? `要加班 ${fmt(mid)}h（額度的 <b>${pm}%</b>）` : "不用加班"}；偏壞（${p/10} 成線）：${bad > 0 ? `要加班 ${fmt(bad)}h（額度的 <b>${pb}%</b>）` : "不用加班"}。${pb > 100 ? (pm > 100 ? "照通常的速度就超過加班極限。" : "偏壞時會超過加班極限。") : bad > 0 ? "偏壞時靠加班補得回來。" : ""}`, lBuffer:"額外緩衝", lOverhead:"每案固定",
     lTarget:"安心線", uSlackPct:"餘裕 %", lDlDays:"預設截止：幾個工作日後", lDlHour:"預設截止時刻", uWorkdays:"工作日",
-    gridTitle:"排程係數（精細度 × 動作）", gridNote:"直列是精細度、橫列是動作。數字是妳最近 9 個月 121 張社內動仕卡的「實際÷基準工時」中位數，用「精細度效果＋動作效果」的模型算出（動作 簡単 和 普通 沒有差別）。只乘清書＋合わせ，仕上另外依精細度算。虛線框是樣本不到 8 張的格子；動作ハード 那一欄沒有實績，是推估。不準就直接改那一格。", lCGaichu:"社外 係數", lRiskLevel:"高風險：難度從", lRiskMai:"高風險：枚數至少", lRiskGaichu:"社外一律高風險", optNever:"不判斷", optYes:"是", optNo:"否", riskNote:"難度達到這級以上、而且動画（或原画）枚數達到門檻，就提醒是高風險卡。",
+    gridTitle:"排程係數（精細度 × 動作）", gridNote:"直列是精細度、橫列是動作。數字是妳最近 9 個月 121 張社內動仕卡的「實際÷基準工時」中位數，用「精細度效果＋動作效果」的模型算出（動作 簡単 和 普通 沒有差別）。只乘清書＋合わせ，仕上另外依精細度算。虛線框是樣本不到 8 張的格子；動作ハード 那一欄沒有實績，是推估。不準就直接改那一格。", lCGaichu:"社外 係數", lRiskLevel:"高風險：難度從", lRiskMai:"高風險：枚數至少", optNever:"不判斷", optYes:"是", optNo:"否", riskNote:"難度達到這級以上、而且動画（或原画）枚數達到門檻，就提醒是高風險卡。",
     reset:"恢復預設值", saved:"已儲存", fromLink:n=>`已從 Notion 連結帶入 ${n} 個速度並儲存；之後一樣可以手動改。`, saveFail:"這個瀏覽器無法儲存設定",
-    footNote:"預估是妳實績的中位數，不含安全係數；接不接改看「偏壞情況」（同樣大小的卡 8 成不會超過的工時）夠不夠：中位數就不夠＝取れない，中位數夠但偏壞不夠＝ギリギリ。範圍依卡的大小（清書＋合わせ枚數）分段，小卡範圍很寬。資料是最近 9 個月，越近期的卡權重越高，每次從 Notion 點連結就會重算。社外卡另乘 ×1.5，やり直し或ゴミ素材再 ×1.3。高風險＝難しい／ハード 且 15 枚以上，或社外；同時最多一張。",
+    footNote:"預估是妳實績的中位數，不含安全係數；接不接改看「偏壞情況」（同樣大小的卡 8 成不會超過的工時）夠不夠：中位數就不夠＝取れない，中位數夠但偏壞不夠＝ギリギリ。範圍依卡的大小（清書＋合わせ枚數）分段，小卡範圍很寬。資料是最近 9 個月，越近期的卡權重越高，每次從 Notion 點連結就會重算。紀錄裡有社外卡的人才會出現「社外」勾選，勾了另乘妳自己的社外倍率；やり直し或ゴミ素材再 ×1.3。高風險＝難しい／ハード 且 15 枚以上；同時最多一張。",
     weekdays:["日","月","火","水","木","金","土"],
     calFill:"填好締め切り後會出現日曆。", tagDl:"締切", tagOff:"休", tagHol:"祝",
     dateLabel:(m,d)=>`${m}月${d}日`, work:"工作", off:"休",
@@ -457,7 +456,6 @@ const I18N = {
     sayHead:"回覆：", sayOr:"、或", sayDate:(m,d)=>`「${m}月${d}日なら行けます」`,
     alertTwo:"高風險卡同時最多一卡：手上已有一張，這張先別接。",
     alertRisk:"這是高風險卡：清書做完若速度低於當月中位 0.7 倍，當天就跟主任講。",
-    alertGaichu:(h,over,need)=>`社外：從今天起每天做 ${h}h${over?`（實際需要每天 ${need}h，超過 3h）`:""}，不准留到最後 3 天；5 天後進度不到三分之一要警告。`,
     rows:{douga:"合わせ",shiage:"仕上",gentore:"清書",overhead:"每案固定",cpx:"係數",buffer:"緩衝",bad:"偏壞情況（80%）",total:"新案合計",avail:"可用工時",load:"手上剩餘（難卡 ×2 後）",slack:"餘裕"},
     workdays:w=>`（${w} 個工作日）`, sheets:"枚"
   },
@@ -485,9 +483,9 @@ const I18N = {
     alertLate:n=>`これを受けると間に合わなくなるカード：${n}。`, alertAlreadyLate:n=>`受けなくてもすでに間に合わない：${n}。先に主任と締切を相談してください。`,
     lStart:"開始", lEnd:"終了", uHour:"時", lDaily:"1日の上限", lOt:"1日の残業の上限", otNote:(d,o,cap,mid,bad,pm,pb,p)=>`残業枠 <b>${cap}h</b>（稼働日 ${d} 日 × 1日 ${o}h）。通常：${mid > 0 ? `残業 ${fmt(mid)}h（枠の <b>${pm}%</b>）` : "残業なし"}、悪いケース（${p/10} 割ライン）：${bad > 0 ? `残業 ${fmt(bad)}h（枠の <b>${pb}%</b>）` : "残業なし"}。${pb > 100 ? (pm > 100 ? "通常のペースでも残業の限界を超えます。" : "悪いケースでは残業の限界を超えます。") : bad > 0 ? "悪いケースでも残業で取り戻せます。" : ""}`, lBuffer:"追加バッファ", lOverhead:"案件ごとの固定",
     lTarget:"安心ライン", uSlackPct:"余裕 %", lDlDays:"締切の初期値：何稼働日後", lDlHour:"締切の初期時刻", uWorkdays:"稼働日",
-    gridTitle:"排程係数（精細度 × 動作）", gridNote:"縦が精細度、横が動作。直近 9 か月の社内動仕カード 121 枚の「実績÷基準工数」の中央値を、精細度の効果＋動作の効果のモデルで出した値です（動作の 簡単 と 普通 は差がありません）。清書＋合わせだけに掛け、仕上は精細度ごとに別に見積もります。破線は 8 枚未満のマス、動作ハード の列は実績がない推定値です。合わなければそのマスを直接変えてください。", lCGaichu:"社外 係数", lRiskLevel:"高リスク：難度は", lRiskMai:"高リスク：枚数が", lRiskGaichu:"社外は常に高リスク", optNever:"判定しない", optYes:"はい", optNo:"いいえ", riskNote:"この難度以上で、動画（または原画）の枚数がしきい値以上なら、高リスクカードとして注意を出します。",
+    gridTitle:"排程係数（精細度 × 動作）", gridNote:"縦が精細度、横が動作。直近 9 か月の社内動仕カード 121 枚の「実績÷基準工数」の中央値を、精細度の効果＋動作の効果のモデルで出した値です（動作の 簡単 と 普通 は差がありません）。清書＋合わせだけに掛け、仕上は精細度ごとに別に見積もります。破線は 8 枚未満のマス、動作ハード の列は実績がない推定値です。合わなければそのマスを直接変えてください。", lCGaichu:"社外 係数", lRiskLevel:"高リスク：難度は", lRiskMai:"高リスク：枚数が", optNever:"判定しない", optYes:"はい", optNo:"いいえ", riskNote:"この難度以上で、動画（または原画）の枚数がしきい値以上なら、高リスクカードとして注意を出します。",
     reset:"初期値に戻す", saved:"保存しました", fromLink:n=>`Notion のリンクから速度を ${n} 件取り込んで保存しました。あとから手で変更できます。`, saveFail:"このブラウザには設定を保存できません",
-    footNote:"見積もりは実績の中央値で、安全係数は含みません。受けるかどうかは「悪いケース」（同じ大きさのカードの 8 割が収まる工数）で判断します：中央値でも足りない＝取れない、中央値は入るが悪いケースで足りない＝ギリギリ。範囲はカードの大きさ（清書＋合わせの枚数）ごとで、小さいカードほど広くなります。データは直近 9 か月で最近のカードほど重く、Notion のリンクを開くたびに計算し直します。社外は ×1.5、やり直し・ゴミ素材はさらに ×1.3。高リスク＝難しい／ハード かつ 15 枚以上、または社外。同時に持てるのは 1 枚まで。",
+    footNote:"見積もりは実績の中央値で、安全係数は含みません。受けるかどうかは「悪いケース」（同じ大きさのカードの 8 割が収まる工数）で判断します：中央値でも足りない＝取れない、中央値は入るが悪いケースで足りない＝ギリギリ。範囲はカードの大きさ（清書＋合わせの枚数）ごとで、小さいカードほど広くなります。データは直近 9 か月で最近のカードほど重く、Notion のリンクを開くたびに計算し直します。記録に社外カードがある人だけ「社外」チェックが出て、自分の社外倍率を掛けます。やり直し・ゴミ素材はさらに ×1.3。高リスク＝難しい／ハード かつ 15 枚以上。同時に持てるのは 1 枚まで。",
     weekdays:["日","月","火","水","木","金","土"],
     calFill:"締め切りを入力するとカレンダーが表示されます。", tagDl:"締切", tagOff:"休", tagHol:"祝",
     dateLabel:(m,d)=>`${m}月${d}日`, work:"稼働", off:"休",
@@ -526,7 +524,6 @@ const I18N = {
     sayHead:"返事：", sayOr:"、または", sayDate:(m,d)=>`「${m}月${d}日なら行けます」`,
     alertTwo:"高リスクカードは同時に 1 枚まで。すでに 1 枚あるので、これは受けないでください。",
     alertRisk:"高リスクカードです。清書が終わった時点で速度が当月中央値の 0.7 倍未満なら、その日のうちに主任へ伝えてください。",
-    alertGaichu:(h,over,need)=>`社外：今日から毎日 ${h}h 作業。最後の 3 日に回さないでください。5 日経って進捗が 3 分の 1 未満なら警告です。${over?`（実際には毎日 ${need}h 必要で、3h を超えています）`:""}`,
     rows:{douga:"合わせ",shiage:"仕上",gentore:"清書",overhead:"案件ごとの固定",cpx:"係数",buffer:"バッファ",bad:"悪いケース（80%）",total:"新案件 合計",avail:"稼働可能時間",load:"手持ち残り（難カード ×2 後）",slack:"余裕"},
     workdays:w=>`（${w} 稼働日）`, sheets:"枚"
   },
@@ -554,9 +551,9 @@ const I18N = {
     alertLate:n=>`Taking this makes these cards late: ${n}.`, alertAlreadyLate:n=>`Already late even without it: ${n}. Talk to your lead about the deadline first.`,
     lStart:"Start", lEnd:"End", uHour:"h", lDaily:"Daily cap", lOt:"Max overtime per day", otNote:(d,o,cap,mid,bad,pm,pb,p)=>`Overtime allowance <b>${cap}h</b> (${d} workdays × ${o}h a day). Typical: ${mid > 0 ? `${fmt(mid)}h overtime (<b>${pm}%</b> of it)` : "no overtime"}; bad case (${p}% line): ${bad > 0 ? `${fmt(bad)}h overtime (<b>${pb}%</b> of it)` : "no overtime"}. ${pb > 100 ? (pm > 100 ? "Even the typical pace goes past your overtime limit." : "The bad case goes past your overtime limit.") : bad > 0 ? "The bad case can be covered with overtime." : ""}`, lBuffer:"Extra buffer", lOverhead:"Fixed per job",
     lTarget:"Comfort line", uSlackPct:"slack %", lDlDays:"Default deadline: working days ahead", lDlHour:"Default deadline time", uWorkdays:"working days",
-    gridTitle:"Schedule coefficient (精細度 × 動作)", gridNote:"Rows are 精細度 (detail), columns are 動作 (motion). Values are medians of actual ÷ expected hours over 121 in-house 動仕 cards from the last 9 months, from a model with one effect for 精細度 and one for 動作 (動作 簡単 and 普通 do not differ). They multiply 清書 + 合わせ only; 仕上 is estimated per 精細度. Dashed cells had fewer than 8 cards; the 動作ハード column has no cards and is an estimate. Change any cell that does not match your experience.", lCGaichu:"社外 coefficient", lRiskLevel:"High risk from difficulty", lRiskMai:"High risk at sheets ≥", lRiskGaichu:"Every 社外 card is high risk", optNever:"Never", optYes:"Yes", optNo:"No", riskNote:"A card at or above this difficulty with at least this many 動画 (or 原画) sheets is flagged as high risk.",
+    gridTitle:"Schedule coefficient (精細度 × 動作)", gridNote:"Rows are 精細度 (detail), columns are 動作 (motion). Values are medians of actual ÷ expected hours over 121 in-house 動仕 cards from the last 9 months, from a model with one effect for 精細度 and one for 動作 (動作 簡単 and 普通 do not differ). They multiply 清書 + 合わせ only; 仕上 is estimated per 精細度. Dashed cells had fewer than 8 cards; the 動作ハード column has no cards and is an estimate. Change any cell that does not match your experience.", lCGaichu:"社外 coefficient", lRiskLevel:"High risk from difficulty", lRiskMai:"High risk at sheets ≥", optNever:"Never", optYes:"Yes", optNo:"No", riskNote:"A card at or above this difficulty with at least this many 動画 (or 原画) sheets is flagged as high risk.",
     reset:"Reset to defaults", saved:"Saved", fromLink:n=>`Loaded ${n} speed${n > 1 ? "s" : ""} from the Notion link and saved them. You can still edit them by hand.`, saveFail:"This browser can't save settings",
-    footNote:"Estimates are the median of your own records with no safety factor; whether to take a job is judged on the bad case (hours that 8 in 10 cards of the same size stay under): short even at the median = 取れない, fits at the median but not the bad case = ギリギリ. Ranges depend on card size (清書 + 合わせ sheets) and are wide for small cards. Data covers the last 9 months with recent cards weighing more, and is refitted each time you open the Notion link. 社外 adds ×1.5, redo or poor material ×1.3. High risk = 難しい/ハード with 15+ sheets, or 社外; at most one at a time.",
+    footNote:"Estimates are the median of your own records with no safety factor; whether to take a job is judged on the bad case (hours that 8 in 10 cards of the same size stay under): short even at the median = 取れない, fits at the median but not the bad case = ギリギリ. Ranges depend on card size (清書 + 合わせ sheets) and are wide for small cards. Data covers the last 9 months with recent cards weighing more, and is refitted each time you open the Notion link. The 社外 box only appears if your records include 社外 cards, and adds your own 社外 ratio; redo or poor material ×1.3. High risk = 難しい/ハード with 15+ sheets; at most one at a time.",
     weekdays:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     calFill:"The calendar appears once you enter a deadline.", tagDl:"Due", tagOff:"Off", tagHol:"Hol",
     dateLabel:(m,d)=>`${m}/${d}`, work:"work", off:"off",
@@ -595,7 +592,6 @@ const I18N = {
     sayHead:"Reply: ", sayOr:" or ", sayDate:(m,d)=>`「${m}月${d}日なら行けます」`,
     alertTwo:"Only one high-risk card at a time. You already hold one, so don't take this one yet.",
     alertRisk:"This is a high-risk card: if clean-up speed drops below 0.7× the monthly median, tell your lead the same day.",
-    alertGaichu:(h,over,need)=>`社外: work ${h}h every day from today and don't leave it for the last 3 days; warn yourself if less than a third is done after 5 days.${over?` (You actually need ${need}h a day, over 3h.)`:""}`,
     rows:{douga:"合わせ",shiage:"仕上",gentore:"清書",overhead:"Fixed per job",cpx:"Coefficient",buffer:"Buffer",bad:"Bad case (80%)",total:"New job total",avail:"Available hours",load:"Current workload (hard cards ×2)",slack:"Slack"},
     workdays:w=>` (${w} working days)`, sheets:"sheets"
   }
@@ -630,8 +626,8 @@ function applyLang(){
 }
 const DEFAULTS = {
   kDouga:0.57, kShiage:0.10, kGentore:0.44, kLoMai:1.0, kNigenMai:0.8, start:10.5, end:20, daily:8, ot:2, buffer:0, overhead:0, dlDays:3, dlHour:12,
-  // high-risk card: difficulty from riskLevel (1 普通, 2 難しい, 3 ハード, 9 never) and at least riskMai sheets, or any 社外 card when riskGaichu is 1
-  riskLevel:2, riskMai:15, riskGaichu:1,
+  // high-risk card: difficulty from riskLevel (1 普通, 2 難しい, 3 ハード, 9 never) and at least riskMai sheets
+  riskLevel:2, riskMai:15,
   // when each check is due, per person: -1 not needed, 0 at the deadline, 99 the evening (kenEve o'clock) of the working day before, N = N hours before
   // 動仕 cards get 動検 (kenD) and 仕検 (kenS); LO / 二原 cards get ラフ検査 (kenR) and 合わせ検査 (kenA)
   kenD:99, kenS:0, kenA:99, kenR:-1, kenEve:20
@@ -865,6 +861,8 @@ function loadSettings(){
   try{
     const s = JSON.parse(localStorage.getItem(KEY));
     if(s){
+      // riskGaichu / riskGaichuV2 came from an older version where 社外 could make a card high risk
+      delete s.riskGaichu; delete s.riskGaichuV2;
       return {...DEFAULTS, ...s};
     }
   }catch(e){}
@@ -1397,7 +1395,10 @@ function render(){
   const q = doushi ? {douga:+$("qDouga").value||0, shiage:+$("qShiage").value||0, gentore:+$("qGentore").value||0, gen:0}
                    : {douga:0, shiage:0, gentore:0, gen:+$("qGen").value||0};
   const kGen = jobType === "lo" ? s.kLoMai : s.kNigenMai;
-  const lvD = $("cpxD").value, lvA = $("cpxA").value, gaichu = $("gaichu").checked, redo = $("redo").checked, part = doushi && $("part").checked;
+  // 社外 only shows for people whose own records have 社外 cards; for everyone else it is not a separate kind of job
+  const hasExt = !!(model && model.nExt > 0);
+  $("gaichu").closest("label").hidden = !hasExt;
+  const lvD = $("cpxD").value, lvA = $("cpxA").value, gaichu = hasExt && $("gaichu").checked, redo = $("redo").checked, part = doushi && $("part").checked;
   // the grid multiplies line work (清書+合わせ, or 原画) only; 仕上 is estimated per 精細度
   let cpx = s[gridId(lvD, lvA)];
   if(gaichu) cpx *= extMult();
@@ -1451,7 +1452,7 @@ function render(){
 
   // high risk looks at the harder of 精細度 and 動作
   const levelRank = Math.max(LEVELS.indexOf(lvD), LEVELS.indexOf(lvA));
-  const highRisk = (gaichu && s.riskGaichu === 1) || (levelRank >= s.riskLevel && (doushi ? q.douga : q.gen) >= s.riskMai);
+  const highRisk = (levelRank >= s.riskLevel && (doushi ? q.douga : q.gen) >= s.riskMai);
   const hasQty = q.douga || q.shiage || q.gentore || q.gen;
   const cards = renderCards(now, s, hasQty ? need : 0, dl, {line: vary, fixed: s.overhead, bf, sd: sdv});
   const unknown = notion ? notion.cards.filter(c => c.rem === null && !isSkipped(c)).length : 0;
@@ -1487,13 +1488,9 @@ function render(){
   else if(highRisk) alerts.push(["", t("alertRisk")]);
   if(cards.late.length) alerts.push(["bad", t("alertLate")(cards.late.join(lang === "en" ? ", " : "、"))]);
   if(cards.already.length) alerts.push(["", t("alertAlreadyLate")(cards.already.join(lang === "en" ? ", " : "、"))]);
-  if(gaichu) alerts.push(["", t("alertExt")(fmt2(extMult()), model ? model.nExt : 12)]);
+  if(gaichu) alerts.push(["", t("alertExt")(fmt2(extMult()), model.nExt)]);
   if(part) alerts.push(["", t("alertPart")(fmt2(partMult()), fmt2(Math.exp(sdv)))]);
   if(lvA === "extreme") alerts.push(["", t("alertHardMotion")]);
-  if(gaichu && dl && dl > now){
-    const perDay = need / Math.max(av.workdays, 1);
-    alerts.push([perDay > 3 ? "bad" : "", t("alertGaichu")(fmt(Math.max(2, Math.min(3, perDay))), perDay > 3, fmt(perDay))]);
-  }
   $("alerts").innerHTML = alerts.map(([c,t]) => `<li class="${c}">${t}</li>`).join("");
 
   const scale = Math.max(av.total, load + need, 1);
