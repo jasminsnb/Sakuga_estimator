@@ -400,7 +400,7 @@ const I18N = {
   zh: {
     title:"小畫家畫得完嗎！？計算機", langLabel:"語言",
     sub:"輸入新案的枚数和締め切り，用截止前的可用工時判斷接不接得下（見積 × 排程係數，每天 8h，祝日先扣）。設定只存在這個瀏覽器。",
-    nNeedL:"新案所需工時（順的話～偏壞）", nNeedMid:m=>`通常 ${m}h`, nAvailL:"截止前可用工時", nSlackL:"扣掉手上工作後的餘裕", miniNums:(n,a,sl)=>`所需 <span class="mn">${n}</span>・可用 <span class="mn">${a}</span>・餘裕 <span class="mn">${sl}</span>`, miniTop:"跳到上面的詳細結果",
+    nNeedL:"新案所需工時（順的話～偏壞）", nNeedMid:m=>`通常 ${m}h`, nAvailL:"截止前可用工時", nSlackL:"扣掉手上工作後的餘裕", miniNums:(n,a,sl)=>`所需（中位數） <span class="mn">${n}</span>・可用 <span class="mn">${a}</span>・餘裕 <span class="mn">${sl}</span>`, miniTop:"跳到上面的詳細結果",
     barAria:"工時分配", legLoad:"手上剩餘", legNew:"新案",
     h2new:"新案", uSheet:"枚", h2quick:"還能接多少", qhDue:"截止", qhFree:"空き", qhSheet:j=>`枚（${j}）`,
     quickNote:(c,l)=>`以手上剩餘 ${l}h、目前的難度係數 ×${c}、上面選的工種計算（動仕的 1 枚＝合わせ＋仕上）；截止算到當天收工；中1～中3 跳過休假日，7／14 天後若遇休假日順延到下個工作日。`,
@@ -469,7 +469,7 @@ const I18N = {
   ja: {
     title:"取れる？計算機", langLabel:"言語",
     sub:"新案件の枚数と締め切りを入力すると、締切までの稼働可能時間で受けられるかを判定します（見積 × 排程係数、1日8h、祝日は先に除外）。設定はこのブラウザにだけ保存されます。",
-    nNeedL:"新案件の所要工数（順調～悪いケース）", nNeedMid:m=>`通常 ${m}h`, nAvailL:"締切までの稼働可能時間", nSlackL:"手持ち作業を引いた余裕", miniNums:(n,a,sl)=>`所要 <span class="mn">${n}</span>・稼働可能 <span class="mn">${a}</span>・余裕 <span class="mn">${sl}</span>`, miniTop:"上の詳しい結果へ",
+    nNeedL:"新案件の所要工数（順調～悪いケース）", nNeedMid:m=>`通常 ${m}h`, nAvailL:"締切までの稼働可能時間", nSlackL:"手持ち作業を引いた余裕", miniNums:(n,a,sl)=>`所要（中央値） <span class="mn">${n}</span>・稼働可能 <span class="mn">${a}</span>・余裕 <span class="mn">${sl}</span>`, miniTop:"上の詳しい結果へ",
     barAria:"工数の配分", legLoad:"手持ち残り", legNew:"新案件",
     h2new:"新案件", uSheet:"枚", h2quick:"あとどれだけ受けられる？", qhDue:"締切", qhFree:"空き", qhSheet:j=>`枚（${j}）`,
     quickNote:(c,l)=>`手持ち残り ${l}h、現在の難易度係数 ×${c}、上で選んだ工種で計算します（動仕の 1枚＝合わせ＋仕上）。その日の終業時刻までを数えます。中1～中3 は休日を飛ばし、7日後・14日後が休日なら次の稼働日にずらします。`,
@@ -538,7 +538,7 @@ const I18N = {
   en: {
     title:"Can I Take It? Calculator", langLabel:"Language",
     sub:"Enter the new job's sheet counts and deadline to check whether it fits in the working hours before the deadline (estimate × schedule coefficient, 8h/day, holidays excluded first). Settings are saved only in this browser.",
-    nNeedL:"Hours the new job needs (good to bad case)", nNeedMid:m=>`typically ${m}h`, nAvailL:"Hours available before the deadline", nSlackL:"Slack after current workload", miniNums:(n,a,sl)=>`needs <span class="mn">${n}</span> · available <span class="mn">${a}</span> · slack <span class="mn">${sl}</span>`, miniTop:"Jump to the full result above",
+    nNeedL:"Hours the new job needs (good to bad case)", nNeedMid:m=>`typically ${m}h`, nAvailL:"Hours available before the deadline", nSlackL:"Slack after current workload", miniNums:(n,a,sl)=>`needs (median) <span class="mn">${n}</span> · available <span class="mn">${a}</span> · slack <span class="mn">${sl}</span>`, miniTop:"Jump to the full result above",
     barAria:"Hours allocation", legLoad:"Current workload", legNew:"New job",
     h2new:"New job", uSheet:"sheets", h2quick:"How much more can I take?", qhDue:"Due", qhFree:"Free", qhSheet:j=>`Sheets (${j})`,
     quickNote:(c,l)=>`Based on ${l}h of current workload, the current difficulty coefficient ×${c} and the job type chosen above (for 動仕, one sheet = 合わせ + 仕上), counting through the end of that day. 1–3 workdays skip days off; 7 and 14 days move to the next working day  if they land on a day off.`,
@@ -1478,7 +1478,7 @@ function render(){
   // one-line copy of the verdict right under the inputs, so the result is visible without scrolling up
   $("mini").style.setProperty("--state", state);
   $("miniStamp").textContent = stamp;
-  if(dl && dl > now && hasQty) $("miniText").innerHTML = t("miniNums")($("nNeed").textContent, $("nAvail").textContent, $("nSlack").textContent);
+  if(dl && dl > now && hasQty) $("miniText").innerHTML = t("miniNums")(`${fmt(need)}h（${fmt(needLo)}～${fmt(needBad)}）`, $("nAvail").textContent, $("nSlack").textContent);
   else $("miniText").textContent = why;
 
   // What to tell 主任 when it does not fit
