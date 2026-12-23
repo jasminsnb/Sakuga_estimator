@@ -312,8 +312,18 @@ body.simple .detail-only{display:none!important}
       <div class="fold-body">
         <p class="note" data-i18n="reHint"></p>
         <div class="grid3">
-          <label for="reGenH"><span data-i18n="lReGen"></span> <span class="unit">hr</span><input id="reGenH" type="number" min="0" step="0.25"></label>
+          <label for="reGenH"><span data-i18n="lReGen"></span> <span class="unit">hr</span><input id="reGenH" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label for="reGenN">清書 <span class="unit" data-i18n="uSheet"></span><input id="reGenN" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="reAwaN">合わせ <span class="unit" data-i18n="uSheet"></span><input id="reAwaN" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="reShN">仕上 <span class="unit" data-i18n="uSheet"></span><input id="reShN" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="reD"><span data-i18n="lDetail"></span>
+            <select id="reD"><option value="easy">簡単</option><option value="normal">普通</option><option value="hard">難しい</option><option value="extreme">ハード</option></select>
+          </label>
+          <label for="reA"><span data-i18n="lMotion"></span>
+            <select id="reA"><option value="easy">簡単</option><option value="normal">普通</option><option value="hard">難しい</option><option value="extreme">ハード</option></select>
+          </label>
         </div>
+        <div class="row"><label class="chk" for="reExt"><input id="reExt" type="checkbox"><span data-i18n="chkGaichu"></span></label></div>
         <p class="say" id="reOut"></p>
       </div>
     </details>
@@ -450,8 +460,8 @@ const I18N = {
     distNote:dl=>`藍色帶＝±1 個標準差，大約 2/3 的情況落在這個範圍。兩張橫軸相同。` + (dl ? `橘色虛線＝截止前可用的工時。` : `填了締め切り後會畫出可用工時。`),
     rangeNote:(lo,m,b,p)=>`順的話 ${lo}h（2 成的卡比這快）、通常 ${m}h（中位數）、偏壞 ${b}h（${p/10} 成的卡不會超過${p === 90 ? "；還沒用你自己的資料校正，所以看 9 成線" : ""}）。接不接看偏壞那一端`,
     alertExt:(f,n)=>`社外：已乘 ×${f}（同格社內的實績倍數；社外卡只有 ${n} 張，僅供參考）。`, alertHardMotion:"動作ハード 沒有實績，這一欄的係數是推估，預估可能偏低。",
-    h2re:"清書做完後重估", reHint:"清書做完後填清書實際花的時間，用妳的實績（清書速度和合わせ速度的關係＋動作）重估合わせ。用上面新案的枚数和動作。", lReGen:"清書 實際",
-    reNeed:"先在新案填清書和合わせ的枚数，再填清書實際時間。",
+    h2re:"清書做完後重估", reHint:"清書做完後填清書實際花的時間，用妳的實績（清書速度和合わせ速度的關係＋動作）重估合わせ。枚数和難度會先帶入上面新案填的值，也可以直接在這裡改（不影響上面的判定）。", lReGen:"清書 實際",
+    reNeed:m=>`還差：${m.join("、")}。填了就會顯示預估。`, reNames:["清書 實際時間","清書 枚数"], rePer:per=>`合わせ 預估每枚 ${per}h。再填合わせ 枚数，就會顯示合計。`,
     modelOn:(n,d,w)=>`格子、範圍、仕上速度、重估用了妳 Notion 的 ${n} 張已完成卡（${d}），自己的資料佔 ${Math.round(w*100)}%${w < 1 ? "，其餘是內建預設；40 張以上就全部用妳自己的" : ""}。每次從 Notion 點連結會重算，手改的格子會被蓋掉。`,
     modelOff:"還沒有妳的實績：預估用妳在設定裡填的清書／合わせ速度（普通的卡一張幾小時），難度比例借用內建的一位使用者的實績；偏壞情況看 9 成線。從 Notion 點「計算機速度連結」就會開始混入妳自己的已完成卡。",
     modelTrend:(pc,r)=>` 越近期的卡權重越高（60 天前的卡算半張），並把速度趨勢算進去（每 30 天${pc > 0 ? "變慢" : "變快"}約 ${Math.abs(pc)}%）${r !== 1 ? `；最近 10 張再校正 ×${r}` : ""}。`, modelNoAge:" 這條連結沒有帶完成日，所以每張卡權重相同；更新 Notion 的連結公式後會改成近期優先。",
@@ -519,8 +529,8 @@ const I18N = {
     distNote:dl=>`青い帯＝±1 標準偏差で、約 3 分の 2 がこの範囲に入ります。2 枚の横軸は同じです。` + (dl ? `オレンジの点線＝締切までの稼働可能時間。` : `締め切りを入れると稼働可能時間も描きます。`),
     rangeNote:(lo,m,b,p)=>`順調なら ${lo}h（2 割のカードはこれより速い）、通常 ${m}h（中央値）、悪いケース ${b}h（${p/10} 割のカードはこれ以内${p === 90 ? "。まだあなたのデータで校正していないので 9 割ライン" : ""}）。受けるかどうかは悪いケースで判断`,
     alertExt:(f,n)=>`社外：×${f} を掛けています（同じマスの社内実績との比。社外カードは ${n} 枚だけなので参考値）。`, alertHardMotion:"動作ハード は実績がなく、この列の係数は推定値です。少なめに出ている可能性があります。",
-    h2re:"清書が終わったら再見積もり", reHint:"清書にかかった実時間を入れると、実績（清書と合わせの速度の関係＋動作）から合わせを見積もり直します。枚数と動作は上の新案件の値を使います。", lReGen:"清書 実績",
-    reNeed:"新案件に清書と合わせの枚数を入れてから、清書の実時間を入れてください。",
+    h2re:"清書が終わったら再見積もり", reHint:"清書にかかった実時間を入れると、実績（清書と合わせの速度の関係＋動作）から合わせを見積もり直します。枚数と難度は上の新案件から自動で入り、ここで直接変えることもできます（上の判定には影響しません）。", lReGen:"清書 実績",
+    reNeed:m=>`あと ${m.join("、")} を入れると見積もりが出ます。`, reNames:["清書 実績（hr）","清書の枚数"], rePer:per=>`合わせ 1枚あたり ${per}h。合わせの枚数を入れると合計も出ます。`,
     modelOn:(n,d,w)=>`マス・範囲・仕上の速度・再見積もりは Notion の完了カード ${n} 枚（${d}）から計算し、あなたのデータの比重は ${Math.round(w*100)}%${w < 1 ? "、残りは内蔵の初期値です（40 枚以上で全部あなたのデータになります）" : ""}。リンクを開くたびに計算し直し、手で変えたマスは上書きされます。`,
     modelOff:"まだあなたの実績がありません。設定の清書／合わせの速度（普通のカード 1 枚あたり何時間）で見積もり、難度の比率は内蔵の一人分の実績を借りています。悪いケースは 9 割ラインです。Notion の「計算機速度連結」から開くと、あなたの完了カードを混ぜていきます。",
     modelTrend:(pc,r)=>` 最近のカードほど重く（60 日前のカードは半分）、速度の傾向も入れています（30 日ごとに約 ${Math.abs(pc)}% ${pc > 0 ? "遅く" : "速く"}）${r !== 1 ? `。直近 10 枚でさらに ×${r} 補正` : ""}。`, modelNoAge:" このリンクには完了日がないため、全カード同じ重みです。Notion のリンク式を更新すると最近のカード優先になります。",
@@ -588,8 +598,8 @@ const I18N = {
     distNote:dl=>`The blue band is ±1 standard deviation: about 2 in 3 outcomes fall inside it. Both charts share the same axis. ` + (dl ? `The orange dashed line is the hours available before the deadline.` : `Enter a deadline to draw the available hours.`),
     rangeNote:(lo,m,b,p)=>`Good case ${lo}h (2 in 10 cards are faster), typical ${m}h (median), bad case ${b}h (${p/10} in 10 cards stay under it${p === 90 ? "; not yet calibrated on your data, so the 90% line is used" : ""}). Decide on the bad case`,
     alertExt:(f,n)=>`社外: ×${f} applied (ratio to in-house cards in the same cell; only ${n} 社外 cards, so treat it as a rough guide).`, alertHardMotion:"動作ハード has no recorded cards; this column is an estimate and may be too low.",
-    h2re:"Re-estimate after 清書", reHint:"Once 清書 is done, enter the hours it actually took; 合わせ is re-estimated from your records (how 合わせ speed follows 清書 speed, plus 動作). Uses the sheet counts and 動作 from the new job above.", lReGen:"清書 actual",
-    reNeed:"Enter 清書 and 合わせ sheet counts in the new job first, then the actual 清書 hours.",
+    h2re:"Re-estimate after 清書", reHint:"Once 清書 is done, enter the hours it actually took; 合わせ is re-estimated from your records (how 合わせ speed follows 清書 speed, plus 動作). Sheet counts and difficulty are copied from the new job above; you can also change them here without affecting the verdict.", lReGen:"清書 actual",
+    reNeed:m=>`Still needed: ${m.join(", ")}.`, reNames:["actual 清書 hours","清書 sheet count"], rePer:per=>`合わせ about ${per}h per sheet. Enter the 合わせ sheet count to see the total.`,
     modelOn:(n,d,w)=>`The grid, ranges, 仕上 speed and re-estimate use ${n} of your finished cards in Notion (${d}), weighted ${Math.round(w*100)}%${w < 1 ? " against the built-in defaults (all yours from 40 cards)" : ""}. They are refitted each time you open the link, replacing cells you edited by hand.`,
     modelOff:"No records of yours yet: estimates use the 清書 / 合わせ speeds you set (hours per sheet on a 普通 card) with difficulty ratios borrowed from one person's records, and the bad case uses the 90% line. Open the calculator from the Notion 計算機速度連結 link to start blending in your own finished cards.",
     modelTrend:(pc,r)=>` Recent cards weigh more (a card from 60 days ago counts half) and the speed trend is included (about ${Math.abs(pc)}% ${pc > 0 ? "slower" : "faster"} per 30 days)${r !== 1 ? `; the latest 10 cards add ×${r}` : ""}.`, modelNoAge:" This link carries no finish dates, so all cards weigh the same; update the Notion link formula to favour recent cards.",
@@ -1531,15 +1541,31 @@ function render(){
   $("breakdown").innerHTML = rows.map(([k,v]) => `<tr><td>${k}</td><td>${fmt(v)}h</td></tr>`).join("");
   renderQuick(now, s, cpx, load, job);
 
-  // After 清書: re-estimate 合わせ from the actual 清書 speed and 動作
-  const reH = +$("reGenH").value || 0;
-  if(doushi && reH > 0 && q.gentore > 0 && q.douga > 0){
-    const hard = LEVELS.indexOf(lvA) >= 2 ? 1 : 0;
-    const rm = reModel(), c = rm.coef;
-    const per = Math.exp(c[0] + c[1] * Math.log(reH / q.gentore) + c[2] * hard) * (gaichu ? extMult() : 1);
-    const rr = pick(rm.range, q.douga), [lo, hi, bad] = [rr[0], rr[1], rr[rr.length > 3 ? badIdx() : 2]].map(f => per * q.douga * f);
-    $("reOut").textContent = t("reOut")(fmt2(per), fmt(lo), fmt(hi), fmt(per * q.douga + base.shiage), fmt(bad + base.shiage));
-  } else $("reOut").textContent = t("reNeed");
+  renderReest(s);
+}
+
+// After 清書: re-estimate 合わせ from the actual 清書 speed and 動作.
+// The section has its own inputs because the card is usually already in progress, not the new job being judged above.
+const RE_FROM = {qGentore:"reGenN", qDouga:"reAwaN", qShiage:"reShN", cpxD:"reD", cpxA:"reA", gaichu:"reExt"};
+const reEdited = new Set();
+function syncReest(){
+  for(const [from, to] of Object.entries(RE_FROM)){
+    if(reEdited.has(to)) continue;
+    if($(to).type === "checkbox") $(to).checked = $(from).checked; else $(to).value = $(from).value;
+  }
+}
+function renderReest(s){
+  const num = id => +$(id).value || 0;
+  const reH = num("reGenH"), gen = num("reGenN"), awa = num("reAwaN");
+  const missing = t("reNames").filter((_, i) => !([reH, gen][i] > 0));
+  if(missing.length){ $("reOut").textContent = t("reNeed")(missing); return; }
+  const hard = LEVELS.indexOf($("reA").value) >= 2 ? 1 : 0;
+  const rm = reModel(), c = rm.coef;
+  const per = Math.exp(c[0] + c[1] * Math.log(reH / gen) + c[2] * hard) * ($("reExt").checked ? extMult() : 1);
+  if(!(awa > 0)){ $("reOut").textContent = t("rePer")(fmt2(per)); return; }
+  const shiage = num("reShN") * shiagePer(s, LEVELS.indexOf($("reD").value));
+  const rr = pick(rm.range, awa), [lo, hi, bad] = [rr[0], rr[1], rr[rr.length > 3 ? badIdx() : 2]].map(f => per * awa * f);
+  $("reOut").textContent = t("reOut")(fmt2(per), fmt(lo), fmt(hi), fmt(per * awa + shiage), fmt(bad + shiage));
 }
 
 // Remember which sections are collapsed
@@ -1615,6 +1641,13 @@ function init(){
   setDefaultDeadline();
   document.querySelectorAll("#settingsBox input:not(#linkPaste), #settingsBox select").forEach(el => el.addEventListener("input", () => { saveSettings(readSettings()); setDefaultDeadline(); renderCal(); render(); }));
   ["qDouga","qShiage","qGentore","qGen","reGenH","jobType","cpxD","cpxA","load","loadHard","gaichu","part","redo","hasRisk"].forEach(id => $(id).addEventListener("input", render));
+  // copied only when the new job changes, so clearing a field to retype it does not refill it mid-typing
+  syncReest();
+  Object.keys(RE_FROM).forEach(id => $(id).addEventListener("input", () => { syncReest(); renderReest(readSettings()); }));
+  Object.values(RE_FROM).forEach(id => $(id).addEventListener("input", () => {
+    if($(id).value === "") reEdited.delete(id); else reEdited.add(id);
+    renderReest(readSettings());
+  }));
   $("deadline").addEventListener("input", () => { deadlineTouched = true; renderCal(); render(); });
   $("cal").addEventListener("click", e => {
     const b = e.target.closest("button[data-d]"); if(!b) return;
