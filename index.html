@@ -211,7 +211,7 @@ body.simple .detail-only{display:none!important}
       </details>
     </div></div>
     <div class="bar" role="img" id="bar" data-i18n-aria="barAria"><i id="bLoad" style="background:var(--blue)"></i><i id="bNeed" style="background:var(--red)"></i></div>
-    <div class="legend"><span><em style="background:var(--blue)"></em><span data-i18n="legLoad"></span></span><span><em style="background:var(--red)"></em><span data-i18n="legNew"></span></span><span><em style="background:var(--field);border:1px solid var(--rule)"></em><span>空き</span></span></div>
+    <div class="legend"><span><em style="background:var(--blue)"></em><span data-i18n="legLoad"></span></span><span><em style="background:var(--red)"></em><span data-i18n="legNew"></span></span><span><em style="background:var(--field);border:1px solid var(--rule)"></em><span data-i18n="legFree">空き</span></span></div>
     <div id="levelBox" hidden>
       <h3 class="level-t" data-i18n="levelT"></h3>
       <div class="level" id="level" role="img"></div>
@@ -253,19 +253,19 @@ body.simple .detail-only{display:none!important}
       <div class="fold-body">
     <div class="grid3">
       <label for="jobType"><span data-i18n="lJobType"></span>
-        <select id="jobType"><option value="doushi">動仕</option><option value="lo">LO（一原）</option><option value="nigen">二原</option></select>
+        <select id="jobType"><option value="doushi" data-i18n="tDoushi">動仕</option><option value="lo" data-i18n="tLo">LO（一原）</option><option value="nigen" data-i18n="tNigen">二原</option></select>
       </label>
       <label for="cpxD"><span data-i18n="lDetail"></span>
-        <select id="cpxD"><option value="easy">簡単</option><option value="normal">普通</option><option value="hard">難しい</option><option value="extreme">ハード</option></select>
+        <select id="cpxD"><option value="easy" data-i18n="tL0">簡単</option><option value="normal" data-i18n="tL1">普通</option><option value="hard" data-i18n="tL2">難しい</option><option value="extreme" data-i18n="tL3">ハード</option></select>
       </label>
       <label for="cpxA"><span data-i18n="lMotion"></span>
-        <select id="cpxA"><option value="easy">簡単</option><option value="normal">普通</option><option value="hard">難しい</option><option value="extreme">ハード</option></select>
+        <select id="cpxA"><option value="easy" data-i18n="tL0">簡単</option><option value="normal" data-i18n="tL1">普通</option><option value="hard" data-i18n="tL2">難しい</option><option value="extreme" data-i18n="tL3">ハード</option></select>
       </label>
     </div>
     <div class="grid3">
-      <label for="qGentore" data-job="doushi">清書 <span class="unit" data-i18n="uSheet"></span><input id="qGentore" type="number" min="0" step="1" inputmode="numeric"></label>
-      <label for="qDouga" data-job="doushi">合わせ <span class="unit" data-i18n="uSheet"></span><input id="qDouga" type="number" min="0" step="1" inputmode="numeric"></label>
-      <label for="qShiage" data-job="doushi">仕上 <span class="unit" data-i18n="uSheet"></span><input id="qShiage" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label for="qGentore" data-job="doushi"><span data-i18n="tSeisho">清書</span> <span class="unit" data-i18n="uSheet"></span><input id="qGentore" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label for="qDouga" data-job="doushi"><span data-i18n="tAwase">合わせ</span> <span class="unit" data-i18n="uSheet"></span><input id="qDouga" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label for="qShiage" data-job="doushi"><span data-i18n="tShiage">仕上</span> <span class="unit" data-i18n="uSheet"></span><input id="qShiage" type="number" min="0" step="1" inputmode="numeric"></label>
       <label for="qGen" data-job="genga"><span data-i18n="lGen"></span> <span class="unit" data-i18n="uSheet"></span><input id="qGen" type="number" min="0" step="1" inputmode="numeric"></label>
     </div>
     <div class="row">
@@ -313,14 +313,14 @@ body.simple .detail-only{display:none!important}
         <p class="note" data-i18n="reHint"></p>
         <div class="grid3">
           <label for="reGenH"><span data-i18n="lReGen"></span> <span class="unit">hr</span><input id="reGenH" type="number" min="0" step="any" inputmode="decimal"></label>
-          <label for="reGenN">清書 <span class="unit" data-i18n="uSheet"></span><input id="reGenN" type="number" min="0" step="1" inputmode="numeric"></label>
-          <label for="reAwaN">合わせ <span class="unit" data-i18n="uSheet"></span><input id="reAwaN" type="number" min="0" step="1" inputmode="numeric"></label>
-          <label for="reShN">仕上 <span class="unit" data-i18n="uSheet"></span><input id="reShN" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="reGenN"><span data-i18n="tSeisho">清書</span> <span class="unit" data-i18n="uSheet"></span><input id="reGenN" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="reAwaN"><span data-i18n="tAwase">合わせ</span> <span class="unit" data-i18n="uSheet"></span><input id="reAwaN" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="reShN"><span data-i18n="tShiage">仕上</span> <span class="unit" data-i18n="uSheet"></span><input id="reShN" type="number" min="0" step="1" inputmode="numeric"></label>
           <label for="reD"><span data-i18n="lDetail"></span>
-            <select id="reD"><option value="easy">簡単</option><option value="normal">普通</option><option value="hard">難しい</option><option value="extreme">ハード</option></select>
+            <select id="reD"><option value="easy" data-i18n="tL0">簡単</option><option value="normal" data-i18n="tL1">普通</option><option value="hard" data-i18n="tL2">難しい</option><option value="extreme" data-i18n="tL3">ハード</option></select>
           </label>
           <label for="reA"><span data-i18n="lMotion"></span>
-            <select id="reA"><option value="easy">簡単</option><option value="normal">普通</option><option value="hard">難しい</option><option value="extreme">ハード</option></select>
+            <select id="reA"><option value="easy" data-i18n="tL0">簡単</option><option value="normal" data-i18n="tL1">普通</option><option value="hard" data-i18n="tL2">難しい</option><option value="extreme" data-i18n="tL3">ハード</option></select>
           </label>
         </div>
         <div class="row"><label class="chk" for="reExt"><input id="reExt" type="checkbox"><span data-i18n="chkGaichu"></span></label></div>
@@ -341,11 +341,11 @@ body.simple .detail-only{display:none!important}
       <summary data-i18n="sumSettings"></summary>
       <div style="display:grid;gap:14px">
         <div class="grid">
-          <label for="kGentore">清書 <span data-i18n="speedWord"></span><span data-i18n="speedNormal"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kGentore" type="number" min="0" step="0.01"></label>
-          <label for="kDouga">合わせ <span data-i18n="speedWord"></span><span data-i18n="speedNormal"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kDouga" type="number" min="0" step="0.01"></label>
-          <label for="kShiage">仕上 <span data-i18n="speedWord"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kShiage" type="number" min="0" step="0.01"></label>
-          <label for="kLoMai">LO（一原） <span data-i18n="speedWord"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kLoMai" type="number" min="0" step="0.01"></label>
-          <label for="kNigenMai">二原 <span data-i18n="speedWord"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kNigenMai" type="number" min="0" step="0.01"></label>
+          <label for="kGentore"><span data-i18n="tSeisho">清書</span> <span data-i18n="speedWord"></span><span data-i18n="speedNormal"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kGentore" type="number" min="0" step="0.01"></label>
+          <label for="kDouga"><span data-i18n="tAwase">合わせ</span> <span data-i18n="speedWord"></span><span data-i18n="speedNormal"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kDouga" type="number" min="0" step="0.01"></label>
+          <label for="kShiage"><span data-i18n="tShiage">仕上</span> <span data-i18n="speedWord"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kShiage" type="number" min="0" step="0.01"></label>
+          <label for="kLoMai"><span data-i18n="tLo">LO（一原）</span> <span data-i18n="speedWord"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kLoMai" type="number" min="0" step="0.01"></label>
+          <label for="kNigenMai"><span data-i18n="tNigen">二原</span> <span data-i18n="speedWord"></span> <span class="unit" data-i18n="uHrPer"></span><input id="kNigenMai" type="number" min="0" step="0.01"></label>
         </div>
         <p class="note" data-i18n="speedNote"></p>
         <label for="linkPaste"><span data-i18n="lLinkPaste"></span><input id="linkPaste" type="url" inputmode="url" autocomplete="off"></label>
@@ -366,7 +366,7 @@ body.simple .detail-only{display:none!important}
           <p class="note" id="modelNote"></p>
         </div>
         <div class="grid">
-          <label for="riskLevel"><span data-i18n="lRiskLevel"></span><select id="riskLevel"><option value="1">普通</option><option value="2">難しい</option><option value="3">ハード</option><option value="9" data-i18n="optNever"></option></select></label>
+          <label for="riskLevel"><span data-i18n="lRiskLevel"></span><select id="riskLevel"><option value="1" data-i18n="tL1">普通</option><option value="2" data-i18n="tL2">難しい</option><option value="3" data-i18n="tL3">ハード</option><option value="9" data-i18n="optNever"></option></select></label>
           <label for="riskMai"><span data-i18n="lRiskMai"></span> <span class="unit" data-i18n="uSheet"></span><input id="riskMai" type="number" min="0" step="1"></label>
         </div>
         <p class="note" data-i18n="riskNote"></p>
@@ -407,6 +407,7 @@ const BUILTIN_YEARS = [2026, 2027, 2028];
 // UI strings. Industry terms (動画/仕上/清書/難しい/社外 and the phrases said to 主任) stay Japanese in every language.
 const I18N = {
   zh: {
+    legFree:"空き", tSeisho:"清書", tAwase:"合わせ", tShiage:"仕上", tDoushi:"動仕", tLo:"LO（一原）", tNigen:"二原", tL0:"簡単", tL1:"普通", tL2:"難しい", tL3:"ハード", gridCorner:"精細度 ＼ 動作", csvOffCol:"休假", stNo:"取れない", stTight:"ギリギリ", stYes:"取れる", stPast:"締め切り過ぎ", sayHard:"「その締切だと厳しいです」", sayLineOnly:"「動画だけなら」",
     title:"小畫家畫得完嗎！？計算機", langLabel:"語言",
     sub:"輸入新案的枚数和締め切り，用截止前的可用工時判斷接不接得下（見積 × 排程係數，每天 8h，祝日先扣）。設定只存在這個瀏覽器。",
     nNeedL:"新案所需工時（順的話～偏壞）", nNeedMid:m=>`通常 ${m}h`, nAvailL:"截止前可用工時", nSlackL:"扣掉手上工作後的餘裕", miniNums:(n,a,sl)=>`所需（中位數） <span class="mn">${n}</span>・可用 <span class="mn">${a}</span>・餘裕 <span class="mn">${sl}</span>`, miniTop:"跳到上面的詳細結果",
@@ -432,7 +433,7 @@ const I18N = {
     lTarget:"安心線", uSlackPct:"餘裕 %", lDlDays:"預設截止：幾個工作日後", lDlHour:"預設截止時刻", uWorkdays:"工作日",
     gridTitle:"排程係數（精細度 × 動作）", gridNote:"直列是精細度、橫列是動作。數字是妳最近 9 個月 121 張社內動仕卡的「實際÷基準工時」中位數，用「精細度效果＋動作效果」的模型算出（動作 簡単 和 普通 沒有差別）。只乘清書＋合わせ，仕上另外依精細度算。虛線框是樣本不到 8 張的格子；動作ハード 那一欄沒有實績，是推估。不準就直接改那一格。", lCGaichu:"社外 係數", lRiskLevel:"高風險：難度從", lRiskMai:"高風險：枚數至少", optNever:"不判斷", optYes:"是", optNo:"否", riskNote:"難度達到這級以上、而且動画（或原画）枚數達到門檻，就提醒是高風險卡。",
     reset:"恢復預設值", saved:"已儲存", fromLink:n=>`已從 Notion 連結帶入 ${n} 個速度並儲存；之後一樣可以手動改。`, saveFail:"這個瀏覽器無法儲存設定",
-    footNote:"預估是妳實績的中位數，不含安全係數；接不接改看「偏壞情況」（同樣大小的卡 8 成不會超過的工時）夠不夠：中位數就不夠＝取れない，中位數夠但偏壞不夠＝ギリギリ。範圍依卡的大小（清書＋合わせ枚數）分段，小卡範圍很寬。資料是最近 9 個月，越近期的卡權重越高，每次從 Notion 點連結就會重算。紀錄裡有社外卡的人才會出現「社外」勾選，勾了另乘妳自己的社外倍率；やり直し或ゴミ素材再 ×1.3。高風險＝難しい／ハード 且 15 枚以上；同時最多一張。",
+    footNote:"預估是中位數，不含安全係數。從 Notion 帶來的已完成卡滿 8 張以前，用的是內建的一位動畫師的實績；8 張起混入妳自己的，40 張起全部用妳自己的（速度一律照設定）。接不接改看「偏壞情況」（同樣大小的卡 8 成不會超過的工時）夠不夠：中位數就不夠＝取れない，中位數夠但偏壞不夠＝ギリギリ。範圍依卡的大小（清書＋合わせ枚數）分段，小卡範圍很寬。資料是最近 9 個月，越近期的卡權重越高，每次從 Notion 點連結就會重算。紀錄裡有社外卡的人才會出現「社外」勾選，勾了另乘妳自己的社外倍率；やり直し或ゴミ素材再 ×1.3。高風險＝難しい／ハード 且 15 枚以上；同時最多一張。",
     weekdays:["日","月","火","水","木","金","土"],
     calFill:"填好締め切り後會出現日曆。", tagDl:"締切", tagOff:"休", tagHol:"祝",
     dateLabel:(m,d)=>`${m}月${d}日`, work:"工作", off:"休",
@@ -475,6 +476,7 @@ const I18N = {
     workdays:w=>`（${w} 個工作日）`, sheets:"枚"
   },
   ja: {
+    legFree:"空き", tSeisho:"清書", tAwase:"合わせ", tShiage:"仕上", tDoushi:"動仕", tLo:"LO（一原）", tNigen:"二原", tL0:"簡単", tL1:"普通", tL2:"難しい", tL3:"ハード", gridCorner:"精細度 ＼ 動作", csvOffCol:"休假", stNo:"取れない", stTight:"ギリギリ", stYes:"取れる", stPast:"締め切り過ぎ", sayHard:"「その締切だと厳しいです」", sayLineOnly:"「動画だけなら」",
     title:"取れる？計算機", langLabel:"言語",
     sub:"新案件の枚数と締め切りを入力すると、締切までの稼働可能時間で受けられるかを判定します（見積 × 排程係数、1日8h、祝日は先に除外）。設定はこのブラウザにだけ保存されます。",
     nNeedL:"新案件の所要工数（順調～悪いケース）", nNeedMid:m=>`通常 ${m}h`, nAvailL:"締切までの稼働可能時間", nSlackL:"手持ち作業を引いた余裕", miniNums:(n,a,sl)=>`所要（中央値） <span class="mn">${n}</span>・稼働可能 <span class="mn">${a}</span>・余裕 <span class="mn">${sl}</span>`, miniTop:"上の詳しい結果へ",
@@ -500,7 +502,7 @@ const I18N = {
     lTarget:"安心ライン", uSlackPct:"余裕 %", lDlDays:"締切の初期値：何稼働日後", lDlHour:"締切の初期時刻", uWorkdays:"稼働日",
     gridTitle:"排程係数（精細度 × 動作）", gridNote:"縦が精細度、横が動作。直近 9 か月の社内動仕カード 121 枚の「実績÷基準工数」の中央値を、精細度の効果＋動作の効果のモデルで出した値です（動作の 簡単 と 普通 は差がありません）。清書＋合わせだけに掛け、仕上は精細度ごとに別に見積もります。破線は 8 枚未満のマス、動作ハード の列は実績がない推定値です。合わなければそのマスを直接変えてください。", lCGaichu:"社外 係数", lRiskLevel:"高リスク：難度は", lRiskMai:"高リスク：枚数が", optNever:"判定しない", optYes:"はい", optNo:"いいえ", riskNote:"この難度以上で、動画（または原画）の枚数がしきい値以上なら、高リスクカードとして注意を出します。",
     reset:"初期値に戻す", saved:"保存しました", fromLink:n=>`Notion のリンクから速度を ${n} 件取り込んで保存しました。あとから手で変更できます。`, saveFail:"このブラウザには設定を保存できません",
-    footNote:"見積もりは実績の中央値で、安全係数は含みません。受けるかどうかは「悪いケース」（同じ大きさのカードの 8 割が収まる工数）で判断します：中央値でも足りない＝取れない、中央値は入るが悪いケースで足りない＝ギリギリ。範囲はカードの大きさ（清書＋合わせの枚数）ごとで、小さいカードほど広くなります。データは直近 9 か月で最近のカードほど重く、Notion のリンクを開くたびに計算し直します。記録に社外カードがある人だけ「社外」チェックが出て、自分の社外倍率を掛けます。やり直し・ゴミ素材はさらに ×1.3。高リスク＝難しい／ハード かつ 15 枚以上。同時に持てるのは 1 枚まで。",
+    footNote:"見積もりは中央値で、安全係数は含みません。Notion から届く完了カードが 8 枚になるまでは、内蔵の一人分の実績を使います。8 枚からあなたの実績を混ぜ、40 枚からはあなたの実績だけになります（速度は常に設定の値）。受けるかどうかは「悪いケース」（同じ大きさのカードの 8 割が収まる工数）で判断します：中央値でも足りない＝取れない、中央値は入るが悪いケースで足りない＝ギリギリ。範囲はカードの大きさ（清書＋合わせの枚数）ごとで、小さいカードほど広くなります。データは直近 9 か月で最近のカードほど重く、Notion のリンクを開くたびに計算し直します。記録に社外カードがある人だけ「社外」チェックが出て、自分の社外倍率を掛けます。やり直し・ゴミ素材はさらに ×1.3。高リスク＝難しい／ハード かつ 15 枚以上。同時に持てるのは 1 枚まで。",
     weekdays:["日","月","火","水","木","金","土"],
     calFill:"締め切りを入力するとカレンダーが表示されます。", tagDl:"締切", tagOff:"休", tagHol:"祝",
     dateLabel:(m,d)=>`${m}月${d}日`, work:"稼働", off:"休",
@@ -543,32 +545,33 @@ const I18N = {
     workdays:w=>`（${w} 稼働日）`, sheets:"枚"
   },
   en: {
+    legFree:"Free", tSeisho:"Clean-up", tAwase:"In-between", tShiage:"Paint", tDoushi:"In-between & paint", tLo:"Layout", tNigen:"2nd key", tL0:"Easy", tL1:"Normal", tL2:"Hard", tL3:"Very hard", gridCorner:"Detail ＼ Motion", csvOffCol:"Day off", stNo:"Can't take it", stTight:"Tight", stYes:"Can take it", stPast:"Past due", sayHard:"\"That deadline is too tight for me.\"", sayLineOnly:"\"I could do just the line art, without paint.\"",
     title:"Can I Take It? Calculator", langLabel:"Language",
     sub:"Enter the new job's sheet counts and deadline to check whether it fits in the working hours before the deadline (estimate × schedule coefficient, 8h/day, holidays excluded first). Settings are saved only in this browser.",
     nNeedL:"Hours the new job needs (good to bad case)", nNeedMid:m=>`typically ${m}h`, nAvailL:"Hours available before the deadline", nSlackL:"Slack after current workload", miniNums:(n,a,sl)=>`needs (median) <span class="mn">${n}</span> · available <span class="mn">${a}</span> · slack <span class="mn">${sl}</span>`, miniTop:"Jump to the full result above",
     barAria:"Hours allocation", legLoad:"Current workload", legNew:"New job",
     h2new:"New job", uSheet:"sheets", h2quick:"How much more can I take?", qhDue:"Due", qhFree:"Free", qhSheet:j=>`Sheets (${j})`,
-    quickNote:(c,l)=>`Based on ${l}h of current workload, the current difficulty coefficient ×${c} and the job type chosen above (for 動仕, one sheet = 合わせ + 仕上), counting through the end of that day. 1–3 workdays skip days off; 7 and 14 days move to the next working day  if they land on a day off.`,
+    quickNote:(c,l)=>`Based on ${l}h of current workload, the current difficulty coefficient ×${c} and the job type chosen above (for in-between & paint, one sheet = in-between + paint), counting through the end of that day. 1–3 workdays skip days off; 7 and 14 days move to the next working day  if they land on a day off.`,
     quickNoteSd:` The range in brackets is ±1 standard deviation: the left number is how many fit if you work one sd slower than usual, the right one if one sd faster.`,
-    quickDay:(n,c)=>n === 0 ? "today" : n <= 3 ? `${n} workday${n > 1 ? "s" : ""} (in ${c} day${c > 1 ? "s" : ""})` : `in ${c} days`, lDetail:"精細度 (detail)", lMotion:"動作 (motion)", lJobType:"Job type", lGen:"Key animation",
-    chkGaichu:"External client 社外", chkPart:"部分修 (partial fix)", chkRedo:"Redo / poor source material (extra ×1.3)", chkRisk:"Already holding a high-risk card",
+    quickDay:(n,c)=>n === 0 ? "today" : n <= 3 ? `${n} workday${n > 1 ? "s" : ""} (in ${c} day${c > 1 ? "s" : ""})` : `in ${c} days`, lDetail:"Detail", lMotion:"Motion", lJobType:"Job type", lGen:"Key animation",
+    chkGaichu:"Subcontracted (from another company)", chkPart:"Partial fix", chkRedo:"Redo / poor source material (extra ×1.3)", chkRisk:"Already holding a high-risk card",
     lDeadline:"Deadline", lLoad:"Remaining workload (normal)", lLoadHard:"Remaining workload (hard cards, auto ×2)",
     h2days:"Days until the deadline", daysHint:"Click a day to toggle work / off. Weekends and public holidays are off by default",
     h2break:"Breakdown", sumSettings:"Settings (speed, work hours)",
-    speedWord:"speed", speedNormal:" (普通 card)", uHrPer:"hr/sheet", uHrPerCut:"hr/cut", speedNote:"Use the 6-month median hr/sheet from Notion 作画_案件. Opening the settings link 計算機速度連結 fills them in; inside a Notion page, copy that link and paste it below.", lLinkPaste:"Paste the 計算機速度連結 link", noLink:"No data found in this link",
+    speedWord:"speed", speedNormal:" (Normal card)", uHrPer:"hr/sheet", uHrPerCut:"hr/cut", speedNote:"Use the 6-month median hr/sheet from your Notion Jobs database. The Open calculator link in Notion fills them in; inside a Notion page, copy that link and paste it below.", lLinkPaste:"Paste the Open calculator link", noLink:"No data found in this link",
     notionAsOf:w=>`Notion data: ${w} (workload, high-risk card and days off filled in)`, notionStale:". Over 24 hours old; open the link from Notion again.", notionClear:"Clear Notion data", fromNotion:"Loaded the Notion data.",
     h2cards:"Open cards check", chCard:"Card", chRem:"Left", chSlack:"Slack to due", chLate:"Late risk", newCard:"(new job)",
     pickNote:"Untick a card (for example one only waiting for a check) to leave it out of the workload, the schedule and the simulation. The choice is remembered. ", skipNote:(n,h)=>`Currently leaving out ${n} card${n > 1 ? "s" : ""}, ${h}h. `,
     simOut:(w,wo)=>w === null ? `${SIM_N} runs in deadline order: chance that at least one open card is late ≈ ${wo}.` : `${SIM_N} runs in deadline order (a card that runs long pushes the later ones): taking this job, the chance that at least one card is late is ≈ ${w}; without it, ${wo}.`,
     simNote:"Each card's remaining hours are drawn from the past spread of actual ÷ estimate (median = current estimate). Column shows without → with.",
-    cardsNote:(noDl,unk)=>`Nearest deadline first: slack = hours free until that card's deadline − all remaining work due by then (hard cards not doubled). Red = taking the new job makes it late; orange = already late without it. ` + (noDl ? `${noDl} card${noDl > 1 ? "s without a deadline only count" : " without a deadline only counts"} in the total. ` : "") + (unk ? `${unk} card${unk > 1 ? "s marked \"?\" count" : " marked \"?\" counts"} as 0; update 見積(hr) in Notion.` : ""),
+    cardsNote:(noDl,unk)=>`Nearest deadline first: slack = hours free until that card's deadline − all remaining work due by then (hard cards not doubled). Red = taking the new job makes it late; orange = already late without it. ` + (noDl ? `${noDl} card${noDl > 1 ? "s without a deadline only count" : " without a deadline only counts"} in the total. ` : "") + (unk ? `${unk} card${unk > 1 ? "s marked \"?\" count" : " marked \"?\" counts"} as 0; fill in the estimate in Notion.` : ""),
     whyRisk:"Only one high-risk card at a time, and you already hold one", whyLate:n=>`Taking it would make ${n} open card${n > 1 ? "s" : ""} miss the deadline`, whyUnknown:n=>`${n} card${n > 1 ? "s have" : " has"} unknown remaining hours (needs a new estimate); update it in Notion first`,
     alertLate:n=>`Taking this makes these cards late: ${n}.`, alertAlreadyLate:n=>`Already late even without it: ${n}. Talk to your lead about the deadline first.`,
     lStart:"Start", lEnd:"End", uHour:"h", lDaily:"Daily cap", lOt:"Max overtime per day", otNote:(d,o,cap,mid,bad,pm,pb,p)=>`Overtime allowance <b>${cap}h</b> (${d} workdays × ${o}h a day). Typical: ${mid > 0 ? `${fmt(mid)}h overtime (<b>${pm}%</b> of it)` : "no overtime"}; bad case (${p}% line): ${bad > 0 ? `${fmt(bad)}h overtime (<b>${pb}%</b> of it)` : "no overtime"}. ${pb > 100 ? (pm > 100 ? "Even the typical pace goes past your overtime limit." : "The bad case goes past your overtime limit.") : bad > 0 ? "The bad case can be covered with overtime." : ""}`, lBuffer:"Extra buffer", lOverhead:"Fixed per job",
     lTarget:"Comfort line", uSlackPct:"slack %", lDlDays:"Default deadline: working days ahead", lDlHour:"Default deadline time", uWorkdays:"working days",
-    gridTitle:"Schedule coefficient (精細度 × 動作)", gridNote:"Rows are 精細度 (detail), columns are 動作 (motion). Values are medians of actual ÷ expected hours over 121 in-house 動仕 cards from the last 9 months, from a model with one effect for 精細度 and one for 動作 (動作 簡単 and 普通 do not differ). They multiply 清書 + 合わせ only; 仕上 is estimated per 精細度. Dashed cells had fewer than 8 cards; the 動作ハード column has no cards and is an estimate. Change any cell that does not match your experience.", lCGaichu:"社外 coefficient", lRiskLevel:"High risk from difficulty", lRiskMai:"High risk at sheets ≥", optNever:"Never", optYes:"Yes", optNo:"No", riskNote:"A card at or above this difficulty with at least this many 動画 (or 原画) sheets is flagged as high risk.",
+    gridTitle:"Schedule coefficient (detail × motion)", gridNote:"Rows are detail, columns are motion. The starting values come from one animator's 121 in-house in-between & paint cards: medians of actual ÷ expected hours, from a model with one effect for detail and one for motion (easy and normal motion do not differ). They multiply clean-up + in-between only; paint is estimated per detail level. Dashed cells had fewer than 8 cards; the Very hard motion column has no cards and is an estimate. Change any cell that does not match your experience.", lCGaichu:"Subcontracted coefficient", lRiskLevel:"High risk from difficulty", lRiskMai:"High risk at sheets ≥", optNever:"Never", optYes:"Yes", optNo:"No", riskNote:"A card at or above this difficulty with at least this many in-between (or key) sheets is flagged as high risk.",
     reset:"Reset to defaults", saved:"Saved", fromLink:n=>`Loaded ${n} speed${n > 1 ? "s" : ""} from the Notion link and saved them. You can still edit them by hand.`, saveFail:"This browser can't save settings",
-    footNote:"Estimates are the median of your own records with no safety factor; whether to take a job is judged on the bad case (hours that 8 in 10 cards of the same size stay under): short even at the median = 取れない, fits at the median but not the bad case = ギリギリ. Ranges depend on card size (清書 + 合わせ sheets) and are wide for small cards. Data covers the last 9 months with recent cards weighing more, and is refitted each time you open the Notion link. The 社外 box only appears if your records include 社外 cards, and adds your own 社外 ratio; redo or poor material ×1.3. High risk = 難しい/ハード with 15+ sheets; at most one at a time.",
+    footNote:"Estimates are medians with no safety factor. Until your Notion link brings in 8 finished cards, they rest on one animator's records; from 8 cards yours are blended in, and from 40 only yours are used. Your speeds are always the ones in Settings; whether to take a job is judged on the bad case (hours that 8 in 10 cards of the same size stay under): short even at the median = Can't take it, fits at the median but not the bad case = Tight. Ranges depend on card size (clean-up + in-between sheets) and are wide for small cards. Data covers the last 9 months with recent cards weighing more, and is refitted each time you open the Notion link. The Subcontracted box only appears if your records include subcontracted cards, and applies your own ratio for them; redo or poor material ×1.3. High risk = Hard or Very hard with 15+ sheets (you can change this in Settings); at most one at a time.",
     weekdays:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     calFill:"The calendar appears once you enter a deadline.", tagDl:"Due", tagOff:"Off", tagHol:"Hol",
     dateLabel:(m,d)=>`${m}/${d}`, work:"work", off:"off",
@@ -576,7 +579,7 @@ const I18N = {
     lCountry:"Public holidays", countryNone:"None", holLoading:"Loading holidays…", holOk:n=>`Holidays loaded: ${n} weekdays off this year and next`,
     holBuiltin:n=>`Using the built-in holiday list (through 2028): ${n} weekdays off this year and next`, holFailNone:"Couldn't load holidays (offline?); only weekends are off",
     csvBtn:"Download workday CSV for Notion", csvYearAria:"CSV year",
-    csvNote:"One row per day for the year: Name, Date, 休假 (checked for public holidays and days you marked off above). Import it into your Notion workday database with Merge with CSV.",
+    csvNote:"One row per day for the year: Name, Date, Day off (checked for public holidays and days you marked off above). Import it into your Notion workday database with Merge with CSV.",
     whyNoDl:"Enter a deadline", whyPast:"The deadline is before now", whyNoQty:"Enter the sheet counts",
     whyBad:(h,d)=>`Short by ${h}h, about ${d} days of work`,
     whyWarn:(b,h)=>`Fits at the median, but the bad case (${b}h) is ${h}h short`,
@@ -584,8 +587,8 @@ const I18N = {
     sdNote:(v,f)=>`. Standard deviation (log) ${v}: about 2 in 3 cards land within ÷${f} to ×${f} of the median`,
     demo:{peak:"Peak = the most common hours", mid:"Typical = half faster, half slower", band:"Blue band = ±1 SD: about 2 in 3 land here", free:"Orange dashed = hours available before the deadline", over:"Red part = cases that miss", tail:"Long tail = sometimes much slower", ex:"Example: typical 14h, available 22h"}, howT:"How to read this chart", how1:"Left: total hours for the cards you have now. Right: after taking this job. Both share the same axis, so how far the curve moves right is the work the new job adds.", how2:"The higher the curve, the more often hours land there. The peak is the most common value, not the typical one: work can only be a little faster but can be several times slower, so the curve has a long right tail and the typical (median) value sits a bit right of the peak. The steadier your hours (smaller standard deviation), the shorter the tail and the closer the peak and typical value get.", how3:"Blue band = ±1 standard deviation; about 2 in 3 outcomes fall inside. The numbers under its ends are the range (e.g. 12.7h–33.2h). A wider band means a harder card to predict.", how4:"Orange dashed line = hours available before the deadline. Look at which side of it the blue band sits: all left = you finish in most cases; the line cuts through the band = a real chance of missing; all right = you probably miss.", how5:"The chance of going past the available hours, under each chart, is the one-line answer: compare left and right to see how much taking the job raises it.",
     levelT:"Busy days (working in deadline order)",
- kD:"動検", kS:"仕検", kA:"合わせ検査", kR:"ラフ検査", kOptNo:"Not needed", kOpt0:"At the deadline", kOptEve:"Evening of the working day before", kOpt6:"6 hours before", kOpt12:"12 hours before", kOpt24:"24 hours before", lKenEve:"\"Evening\" means (o'clock)",
-    kenNote:"Set when each check is handed in, to match how you work. 動仕 cards get 動検 and 仕検; LO / 二原 cards get ラフ検査 and 合わせ検査. \"Not needed\" hides it. Coloured dots under the daily chart show which check is due that day.",
+ kD:"In-between check", kS:"Paint check", kA:"Clean-up check", kR:"Rough check", kOptNo:"Not needed", kOpt0:"At the deadline", kOptEve:"Evening of the working day before", kOpt6:"6 hours before", kOpt12:"12 hours before", kOpt24:"24 hours before", lKenEve:"\"Evening\" means (o'clock)",
+    kenNote:"Set when each check is handed in, to match how you work. In-between & paint cards get an in-between check and a paint check; layout and 2nd key cards get a rough check and a clean-up check. \"Not needed\" hides it. Coloured dots under the daily chart show which check is due that day.",
     lvOk:"Fits", lvFull:"Full day", lvOver:"Overtime / day off used", lvMore:"Details (on hand vs new, bad case)",
     lvSay:(n,days)=>n ? `${n} red day${n>1?"s":""}: ${days}.` : `No red days. A normal pace is enough.`,
     levelNote:(d,ot,peak,day,pb)=>`Work goes in deadline order, filling each working day up to the daily hours. What does not fit moves to days off before the deadline (hatched), and anything left becomes overtime on the last working day before it. Bars use the typical (median) hours; the grey dashed outline is how high the bad case goes (${pb}0% of cards stay under it). Blue: cards on hand; red: added by the new job. Orange dashed line: daily hours (${d}h)` + (ot ? `; red dotted line: plus the overtime limit (${ot}h)` : ``) + `. Days above the orange line need overtime. ` + (peak ? `The fullest day is ${day} (${peak}h).` : ``),
@@ -594,20 +597,20 @@ const I18N = {
     distBand:"±1 SD", distSub:(m,a,b,f,p)=>`Total typically ${m}h` + (f === null ? "" : `; chance of going past the ${f}h available about ${p}`),
     distNote:dl=>`The blue band is ±1 standard deviation: about 2 in 3 outcomes fall inside it. Both charts share the same axis. ` + (dl ? `The orange dashed line is the hours available before the deadline.` : `Enter a deadline to draw the available hours.`),
     rangeNote:(lo,m,b,p)=>`Good case ${lo}h (2 in 10 cards are faster), typical ${m}h (median), bad case ${b}h (${p/10} in 10 cards stay under it${p === 90 ? "; not yet calibrated on your data, so the 90% line is used" : ""}). Decide on the bad case`,
-    alertExt:(f,n)=>`社外: ×${f} applied (ratio to in-house cards in the same cell; only ${n} 社外 cards, so treat it as a rough guide).`, alertHardMotion:"動作ハード has no recorded cards; this column is an estimate and may be too low.",
-    h2re:"Re-estimate after 清書", reHint:"Once 清書 is done, enter the hours it actually took; 合わせ is re-estimated from your records (how 合わせ speed follows 清書 speed, plus 動作). Sheet counts and difficulty are copied from the new job above; you can also change them here without affecting the verdict.", lReGen:"清書 actual",
-    reNeed:m=>`Still needed: ${m.join(", ")}.`, reNames:["actual 清書 hours","清書 sheet count"], rePer:per=>`合わせ about ${per}h per sheet. Enter the 合わせ sheet count to see the total.`,
-    modelOn:(n,d,w)=>`The grid, ranges, 仕上 speed and re-estimate use ${n} of your finished cards in Notion (${d}), weighted ${Math.round(w*100)}%${w < 1 ? " against the built-in defaults (all yours from 40 cards)" : ""}. They are refitted each time you open the link, replacing cells you edited by hand.`,
-    modelOff:"No records of yours yet: estimates use the 清書 / 合わせ speeds you set (hours per sheet on a 普通 card) with difficulty ratios borrowed from one person's records, and the bad case uses the 90% line. Open the calculator from the Notion 計算機速度連結 link to start blending in your own finished cards.",
+    alertExt:(f,n)=>`Subcontracted: ×${f} applied (ratio to in-house cards in the same cell; only ${n} subcontracted cards, so treat it as a rough guide).`, alertHardMotion:"Very hard motion has no recorded cards; this column is an estimate and may be too low.",
+    h2re:"Re-estimate after clean-up", reHint:"Once clean-up is done, enter the hours it actually took; in-between is re-estimated from past records (how in-between speed follows clean-up speed, plus motion). Sheet counts and difficulty are copied from the new job above; you can also change them here without affecting the verdict.", lReGen:"Clean-up actual",
+    reNeed:m=>`Still needed: ${m.join(", ")}.`, reNames:["actual clean-up hours","clean-up sheet count"], rePer:per=>`In-between: about ${per}h per sheet. Enter the in-between sheet count to see the total.`,
+    modelOn:(n,d,w)=>`The grid, ranges, paint speed and re-estimate use ${n} of your finished cards in Notion (${d}), weighted ${Math.round(w*100)}%${w < 1 ? " against the built-in defaults (all yours from 40 cards)" : ""}. They are refitted each time you open the link, replacing cells you edited by hand.`,
+    modelOff:"No records of yours yet: estimates use the clean-up and in-between speeds you set (hours per sheet on a Normal card) with difficulty ratios borrowed from one person's records, and the bad case uses the 90% line. Open the calculator from the Open calculator link in Notion to start blending in your own finished cards.",
     modelTrend:(pc,r)=>` Recent cards weigh more (a card from 60 days ago counts half) and the speed trend is included (about ${Math.abs(pc)}% ${pc > 0 ? "slower" : "faster"} per 30 days)${r !== 1 ? `; the latest 10 cards add ×${r}` : ""}.`, modelNoAge:" This link carries no finish dates, so all cards weigh the same; update the Notion link formula to favour recent cards.",
-    alertPart:(f,x)=>`部分修: ×${f} applied (your 部分修 cards relative to ordinary ones). How much needs fixing is not recorded, so the range is wide (about ÷${x} to ×${x}).`,
+    alertPart:(f,x)=>`Partial fix: ×${f} applied (partial-fix cards relative to ordinary ones). How much needs fixing is not recorded, so the range is wide (about ÷${x} to ×${x}).`,
     modelFew:n=>`The Notion link carried only ${n} finished cards (blending starts at 8), so the built-in defaults are used.`, fromHist:n=>`Refitted the grid and ranges from ${n} finished cards.`,
-    reOut:(per,lo,hi,rem,bad)=>`合わせ about ${per}h per sheet, ${lo}–${hi}h in total; remaining (合わせ + 仕上) median ${rem}h, bad case ${bad}h.`,
+    reOut:(per,lo,hi,rem,bad)=>`In-between: about ${per}h per sheet, ${lo}–${hi}h in total; remaining (in-between + paint) median ${rem}h, bad case ${bad}h.`,
     whyOk:(h,w)=>`Slack ${h}h, within ${w} working days`,
-    sayHead:"Reply: ", sayOr:" or ", sayDate:(m,d)=>`「${m}月${d}日なら行けます」`,
+    sayHead:"Reply: ", sayOr:" or ", sayDate:(m,d)=>`"I could do it by ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${d}."`,
     alertTwo:"Only one high-risk card at a time. You already hold one, so don't take this one yet.",
     alertRisk:"This is a high-risk card: if clean-up speed drops below 0.7× the monthly median, tell your lead the same day.",
-    rows:{douga:"合わせ",shiage:"仕上",gentore:"清書",overhead:"Fixed per job",cpx:"Coefficient",buffer:"Buffer",bad:"Bad case (80%)",total:"New job total",avail:"Available hours",load:"Current workload (hard cards ×2)",slack:"Slack"},
+    rows:{douga:"In-between",shiage:"Paint",gentore:"Clean-up",overhead:"Fixed per job",cpx:"Coefficient",buffer:"Buffer",bad:"Bad case (80%)",total:"New job total",avail:"Available hours",load:"Current workload (hard cards ×2)",slack:"Slack"},
     workdays:w=>` (${w} working days)`, sheets:"sheets"
   }
 };
@@ -955,9 +958,9 @@ function renderCountries(){
     + `<option value="none">${t("countryNone")}</option>`;
   $("country").value = country;
 }
-// One row per day, matching the Notion workday DB (Name, Date, 休假 checkbox); weekends stay unchecked there
+// One row per day, matching the Notion workday DB (Name, Date and the day-off checkbox, named per language); weekends stay unchecked there
 function downloadCsv(){
-  const yr = +$("csvYear").value, rows = ["Name,Date,休假"];
+  const yr = +$("csvYear").value, rows = [`Name,Date,${t("csvOffCol")}`];
   for(const d = new Date(yr, 0, 1); d.getFullYear() === yr; d.setDate(d.getDate() + 1)){
     const k = ymd(d), weekend = d.getDay() === 0 || d.getDay() === 6;
     const off = k in dayOverride ? dayOverride[k] && !weekend : holidays.has(k);
@@ -1451,7 +1454,7 @@ function render(){
   }
 
   // the range comes first: a single number is off by ×1.6 or more for one card in three
-  $("nNeed").textContent = need > 0 ? `${fmt(needLo)}～${fmt(needBad)}h` : "0h";
+  $("nNeed").textContent = need > 0 ? `${fmt(needLo)}${lang === "en" ? "–" : "～"}${fmt(needBad)}h` : "0h";
   $("nNeedMid").textContent = need > 0 ? t("nNeedMid")(fmt(need)) : "";
   $("nAvail").textContent = fmt(av.total) + "h";
   $("nSlack").textContent = (slack >= 0 ? "+" : "") + fmt(slack) + "h";
@@ -1476,30 +1479,30 @@ function render(){
 
   let state, stamp, why;
   if(!dl){ state="var(--muted)"; stamp="—"; why=t("whyNoDl"); }
-  else if(dl <= now){ state="var(--bad)"; stamp="締め切り過ぎ"; why=t("whyPast"); }
+  else if(dl <= now){ state="var(--bad)"; stamp=t("stPast"); why=t("whyPast"); }
   else if(!hasQty){ state="var(--muted)"; stamp="—"; why=t("whyNoQty"); }
-  else if(slack < 0){ state="var(--bad)"; stamp="取れない"; why=t("whyBad")(fmt(-slack), fmt(-slack/(s.daily||1))); }
-  else if(highRisk && $("hasRisk").checked){ state="var(--bad)"; stamp="取れない"; why=t("whyRisk"); }
-  else if(cards.late.length){ state="var(--bad)"; stamp="取れない"; why=t("whyLate")(cards.late.length); }
-  else if(slackBad < 0){ state="var(--warn)"; stamp="ギリギリ"; why=t("whyWarn")(fmt(needBad), fmt(-slackBad)); }
-  else if(unknown){ state="var(--warn)"; stamp="ギリギリ"; why=t("whyUnknown")(unknown); }
-  else { state="var(--ok)"; stamp="取れる"; why=t("whyOk")(fmt(slack), av.workdays); }
+  else if(slack < 0){ state="var(--bad)"; stamp=t("stNo"); why=t("whyBad")(fmt(-slack), fmt(-slack/(s.daily||1))); }
+  else if(highRisk && $("hasRisk").checked){ state="var(--bad)"; stamp=t("stNo"); why=t("whyRisk"); }
+  else if(cards.late.length){ state="var(--bad)"; stamp=t("stNo"); why=t("whyLate")(cards.late.length); }
+  else if(slackBad < 0){ state="var(--warn)"; stamp=t("stTight"); why=t("whyWarn")(fmt(needBad), fmt(-slackBad)); }
+  else if(unknown){ state="var(--warn)"; stamp=t("stTight"); why=t("whyUnknown")(unknown); }
+  else { state="var(--ok)"; stamp=t("stYes"); why=t("whyOk")(fmt(slack), av.workdays); }
   $("verdict").style.setProperty("--state", state);
   $("stamp").textContent = stamp; $("why").textContent = why;
   // one-line copy of the verdict right under the inputs, so the result is visible without scrolling up
   $("mini").style.setProperty("--state", state);
   $("miniStamp").textContent = stamp;
-  if(dl && dl > now && hasQty) $("miniText").innerHTML = t("miniNums")(`${fmt(need)}h（${fmt(needLo)}～${fmt(needBad)}）`, $("nAvail").textContent, $("nSlack").textContent);
+  if(dl && dl > now && hasQty) $("miniText").innerHTML = t("miniNums")(lang === "en" ? `${fmt(need)}h (${fmt(needLo)}–${fmt(needBad)})` : `${fmt(need)}h（${fmt(needLo)}～${fmt(needBad)}）`, $("nAvail").textContent, $("nSlack").textContent);
   else $("miniText").textContent = why;
 
   // What to tell 主任 when it does not fit
   let say = "";
   if(dl && dl > now && slack < 0){
-    const parts = ["「その締切だと厳しいです」"];
+    const parts = [t("sayHard")];
     const ok = earliestDate(now, dl, s, load, need);
     if(ok) parts.push(t("sayDate")(ok.getMonth()+1, ok.getDate()));
     const dougaOnly = ((q.gentore*s.kGentore + q.douga*s.kDouga) * cpx + s.overhead) * bf;
-    if(q.shiage && q.douga && av.total - load - dougaOnly >= 0) parts.push("「動画だけなら」");
+    if(q.shiage && q.douga && av.total - load - dougaOnly >= 0) parts.push(t("sayLineOnly"));
     say = t("sayHead") + parts.join(t("sayOr"));
   }
   $("say").textContent = say;
@@ -1595,7 +1598,7 @@ function setDefaultDeadline(){
 }
 
 function buildGrid(){
-  const head = `<tr><th scope="col">精細度 ＼ 動作</th>` + LEVELS.map(a => `<th scope="col">${$("cpxA").querySelector(`[value=${a}]`).textContent}</th>`).join("") + "</tr>";
+  const head = `<tr><th scope="col">${t("gridCorner")}</th>` + LEVELS.map(a => `<th scope="col">${$("cpxA").querySelector(`[value=${a}]`).textContent}</th>`).join("") + "</tr>";
   const body = LEVELS.map(d => `<tr><th scope="row">${$("cpxD").querySelector(`[value=${d}]`).textContent}</th>` +
     LEVELS.map(a => `<td><input id="${gridId(d, a)}" type="number" min="0" step="0.05" aria-label="${d} × ${a}"${gridEst().includes(gridId(d, a)) ? ' class="est"' : ""}></td>`).join("") + "</tr>").join("");
   $("cgrid").innerHTML = head + body;
